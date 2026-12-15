@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alisson's Tech English Hub</title>
+<style>
+:root{--bg:#0b1020;--card:#141b34;--card2:#1b2447;--line:#2a3566;--txt:#e8ecff;--mut:#9aa6d6;--acc:#5b8cff;--acc2:#8a6bff;--ok:#2ecc8f;--bad:#ff5d73;--warn:#ffc857}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 10% -10%,#1a2660 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#3a1f6b 0%,transparent 55%),var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;min-height:100vh;line-height:1.5}
+header{padding:22px 20px 10px;max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.brand h1{margin:0;font-size:1.5rem;letter-spacing:-.02em}
+.brand h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.hud{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.85rem;display:flex;gap:6px;align-items:center}
+.pill b{color:#fff}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs{max-width:1100px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:thin}
+.tab{flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--mut);padding:9px 15px;border-radius:12px;cursor:pointer;font-size:.92rem;font-weight:600;white-space:nowrap}
+.tab:hover{color:#fff;background:var(--card)}
+.tab.active{color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 20px rgba(91,140,255,.3)}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{margin:0 0 4px;font-size:1.4rem}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat .n{font-size:1.9rem;font-weight:800}
+.stat .l{color:var(--mut);font-size:.85rem}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#06241a}
+.btn.no{background:var(--warn);color:#2b2000}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--card2);border:1px solid var(--line);color:var(--mut);padding:6px 13px;border-radius:999px;cursor:pointer;font-size:.82rem;font-weight:600}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+input[type=text],input[type=search]{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:12px;padding:11px 14px;font-size:1rem;width:100%;max-width:420px;outline:none}
+input:focus{border-color:var(--acc)}
+.q{font-size:1.2rem;font-weight:700;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:13px 16px;border-radius:14px;cursor:pointer;font-size:1rem;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateX(3px)}
+.opt.right{background:rgba(46,204,143,.16);border-color:var(--ok)}
+.opt.wrong{background:rgba(255,93,115,.16);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px}
+.good,.bad{padding:12px 14px;border-radius:12px;font-size:.95rem}
+.good{background:rgba(46,204,143,.12);border:1px solid var(--ok)}
+.bad{background:rgba(255,93,115,.12);border:1px solid var(--bad)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);background:rgba(91,140,255,.12);border-radius:8px;padding:3px 9px}
+.word{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.word h3{margin:0;font-size:1.1rem}
+.word .t{color:var(--mut);font-size:.8rem;font-style:italic}
+.word .ex{color:var(--mut);font-size:.9rem;border-left:3px solid var(--acc);padding-left:10px}
+.say{background:none;border:0;cursor:pointer;font-size:1rem;color:var(--mut)}
+.say:hover{color:#fff}
+.fcwrap{perspective:1200px;max-width:640px;margin:18px auto}
+.fc{position:relative;height:300px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;background:linear-gradient(160deg,var(--card2),var(--card))}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#20306b,#2a2160)}
+.face .big{font-size:2rem;font-weight:800}
+.face .hint{color:var(--mut);font-size:.8rem;margin-top:14px}
+.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--acc);color:var(--acc);text-align:center;margin:0 4px}
+.bubble{background:var(--card2);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:14px 18px;font-size:1.08rem;margin:8px 0 16px;max-width:760px}
+.ctx{color:var(--mut);font-size:.85rem;margin-bottom:6px}
+.center{text-align:center}
+.mt{margin-top:14px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--acc);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.toast.show{opacity:1}
+@media(max-width:600px){.fc{height:340px}.brand h1{font-size:1.25rem}}
+.pt{color:#8be9c1;font-size:.92rem}
+.nopt .pt{display:none}
+.mn{background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.4);border-radius:10px;padding:8px 10px;font-size:.88rem;color:#ffe6a8}
+.tk-ok{color:var(--ok);font-weight:600}
+.tk-bad{color:var(--bad);font-weight:600;text-decoration:underline}
+.face{overflow:auto}
+.fc{height:400px}
+@media(max-width:600px){.fc{height:470px}}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tip h3{margin:0;font-size:1.05rem}
+.tip .body{font-size:.93rem;line-height:1.6}
+.mis{display:grid;gap:10px}
+.mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mrow .lbl{flex:1 1 200px;font-size:.93rem}
+.mrow .bar{flex:1 1 120px;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.mrow .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--acc))}
+.mrow .cnt{width:54px;text-align:right;color:var(--mut);font-size:.85rem}
+.badges{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.bdg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;opacity:.45;filter:grayscale(1)}
+.bdg.on{opacity:1;filter:none;border-color:var(--warn)}
+.bdg .ic{font-size:1.8rem}
+.bdg .nm{font-weight:700;font-size:.9rem}
+.bdg .ds{color:var(--mut);font-size:.75rem}
+.game{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.game h3{margin:0}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mgb{text-align:center;padding:12px 10px;font-size:.95rem}
+.mgb.sel{border-color:var(--acc);background:rgba(91,140,255,.2)}
+.hudbar{display:flex;gap:16px;justify-content:space-between;font-weight:700;margin-bottom:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>🚀 <span>Tech English Hub</span> · Alisson</h1>
+    <p>Professional English for technology consultants</p>
+  </div>
+  <div class="hud">
+    <div class="pill">🔥 Streak <b id="hStreak">0</b></div>
+    <div class="pill">⭐ XP <b id="hXp">0</b></div>
+    <div class="pill">🎖️ <b id="hLvl">Level 1</b></div>
+  </div>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+  <section class="panel" id="p-home"></section>
+  <section class="panel" id="p-daily"></section>
+  <section class="panel" id="p-vocab"></section>
+  <section class="panel" id="p-cards"></section>
+  <section class="panel" id="p-gap"></section>
+  <section class="panel" id="p-conv"></section>
+  <section class="panel" id="p-slang"></section>
+  <section class="panel" id="p-listen"></section>
+  <section class="panel" id="p-tips"></section>
+  <section class="panel" id="p-chal"></section>
+</main>
+<footer>Made for Alisson · Tech Consultant · Keep practicing a little every day 💪</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DATA ===================== */
+
+/* Daily questions: [question, RIGHT, wrong, wrong, wrong, explanation] (options are shuffled at runtime) */
+const DQ=[
+["What does 'scalable' mean?","Able to handle growth without breaking","Very expensive to maintain","Easy to delete","Hard to read","A scalable system can handle more users or data without performance problems."],
+["Choose the most professional way to ask for an update:","Could you share a quick update on the report?","Where is my report?!","Report. Now.","Why is it still not done?","Polite, indirect requests with 'could you' are standard in business English."],
+["What is a 'bug'?","An error or defect in software","A new feature request","A type of server","A deployment tool","Developers 'fix bugs' when software behaves in unexpected ways."],
+["What does 'to deploy' mean?","To release software to an environment","To delete old files","To write documentation","To interview a candidate","We deploy to staging first and then to production."],
+["Complete: 'We need to ___ the database before the migration.'","back up","back off","back down","back out of","'Back up' (verb) means to create a copy of data for safety. 'Backup' is the noun."],
+["What is 'latency'?","The delay between a request and a response","The amount of storage available","The number of users online","The price of a cloud service","Low latency = fast response."],
+["Who is a 'stakeholder'?","Anyone with an interest or influence in the project","Only the project manager","A person who sells stocks","The lead developer only","Clients, sponsors, users and team members can all be stakeholders."],
+["What does 'ASAP' stand for?","As soon as possible","All systems are processing","Another sprint after planning","Approved by senior associate partner","Use 'ASAP' carefully; it can sound pushy."],
+["What does 'Let's circle back on this' mean?","Let's discuss it again later","Let's draw a diagram","Let's cancel the topic","Let's call the client now","A very common corporate phrase for revisiting a topic."],
+["What does 'API' stand for?","Application Programming Interface","Automated Program Installation","Advanced Platform Integration","Applied Process Index","An API lets different software systems talk to each other."],
+["What is a 'workaround'?","A temporary solution to a problem","A permanent architecture","A type of meeting","A coding language","'It's just a workaround, not a real fix.'"],
+["'Downtime' is when...","A system is unavailable","A team is on vacation","A server is upgraded to be faster","A project is finished","Clients care a lot about minimizing downtime."],
+["What does 'onboarding' a new client mean?","Getting them set up and familiar with your service","Sending them an invoice","Ending the contract","Training them to code","Onboarding = the process of welcoming and preparing someone to start."],
+["What is a 'deliverable'?","A tangible output promised to the client","A delivery truck","A software bug","A meeting agenda","Reports, code, documents and dashboards can all be deliverables."],
+["In office English, 'I don't have the bandwidth' means...","I don't have the time or capacity","My internet is slow","I don't have a laptop","I don't understand the topic","'Bandwidth' is also used as a metaphor for personal capacity."],
+["What does 'to roll back' mean?","To revert to a previous version","To publish a new version","To restart the meeting","To scale up servers","After a failed deployment, we roll back."],
+["What does 'ETA' mean in a project update?","Estimated time of arrival (or completion)","Extra technical analysis","End of testing activity","Engineering team assistant","'What's the ETA on the fix?' = When will it be ready?"],
+["Which sentence is grammatically correct?","The server is down.","The server are down.","The servers is down.","The server be down.","Singular subject + 'is'. Plural subject + 'are'."],
+["What is a 'proof of concept' (PoC)?","A small experiment to show an idea is feasible","A legal contract","A final product release","A bug report","PoCs reduce risk before a big investment."],
+["A client's 'pain point' is...","A specific problem they struggle with","A physical injury","A pricing discount","A project deadline","Consultants identify pain points to propose solutions."],
+["What does 'KPI' stand for?","Key Performance Indicator","Knowledge Process Integration","Keyboard Programming Interface","Key Project Insight","KPIs measure progress toward goals."],
+["What is 'scope creep'?","Uncontrolled growth of project requirements","A new kind of malware","A scheduling tool","A faster deployment method","Scope creep happens when extra features are added without adjusting time or budget."],
+["A 'legacy system' is...","An old system still in use","A brand new platform","A backup server","A system built by a famous company","Legacy systems are often hard to maintain or integrate."],
+["To 'refactor' code means to...","Restructure it without changing its behavior","Delete it completely","Translate it into English","Add more features","Refactoring improves readability and maintainability."],
+["Which phrase is best in a client meeting?","That's challenging, but here's an alternative.","That's impossible.","No way.","Not my problem.","Professionals offer solutions, not just problems."],
+["'Throughput' measures...","How much work a system processes in a given time","How tall a building is","How secure a system is","How old the code is","For example: requests per second."],
+["What is a 'hotfix'?","An urgent fix applied to production","A planned quarterly update","A coffee machine","A type of firewall","Hotfixes skip the normal release cycle."],
+["In Agile, a 'sprint' is...","A short, time-boxed work cycle","A fast computer","A project cancellation","A type of bug","Sprints usually last 1–4 weeks."],
+["A 'backlog' is...","A prioritized list of work to be done","A list of completed tasks","A server error log","A type of database","Product owners manage the product backlog."],
+["Cloud-native applications are...","Designed to run and scale in the cloud","Applications that only run offline","Applications written in English","Applications without a database","They often use containers, microservices and automation."],
+["Encryption protects data by...","Encoding it so only authorized people can read it","Deleting it after use","Compressing it","Copying it to another server","Data should be encrypted at rest and in transit."],
+["Two-factor authentication requires...","Two different forms of verification","Two passwords of the same type","Two users to log in","Two separate computers","Example: password + code from your phone."],
+["What is 'phishing'?","Fraudulent messages designed to steal information","A fishing hobby","A type of backup","A code review technique","Always check the sender before clicking links."],
+["'99.9% uptime' means the service is...","Available almost all the time","Down for most of the year","Only available on weekdays","Free to use","The higher the uptime, the more reliable the service."],
+["What does 'SLA' stand for?","Service Level Agreement","Software Licensing Authority","System Logic Architecture","Secure Login Access","An SLA defines expected service quality, like uptime."],
+["Complete: 'I'll ___ you the details by EOD.'","send","sent","sending","sends","After 'will' (I'll), use the base form: I'll send."],
+["What does 'EOD' mean?","End of day","End of deployment","Error on delivery","Early online delivery","'Can you send it by EOD?' = before the end of today."],
+["'Ping me' means...","Send me a quick message","Call the police","Test my network","Delete my account","Very common in Slack and Teams."],
+["'Ship it!' means...","Release it / deliver it","Send it by mail","Cancel it","Review it again","In tech, 'shipping' means releasing a product or feature."],
+["What is 'tech debt'?","The future cost of quick shortcuts in code","Money owed to a bank","A software license fee","A type of budget","The faster you cut corners, the more 'interest' you pay later."],
+["'Spin up a server' means to...","Quickly create and start a server","Make a server rotate","Delete a server","Pay for a server","Cloud engineers 'spin up' and 'spin down' resources."],
+["What is 'rubber duck debugging'?","Explaining your code out loud to find the bug","Using a toy to test hardware","A type of automated test","Debugging in the bathroom","Talking through the problem often reveals the answer."],
+["'It works on my machine' is usually said...","Jokingly or defensively when code works locally but fails elsewhere","When a laptop is new","When a project is finished","When the client is happy","It's a classic developer joke about environment differences."],
+["What does 'LGTM' mean in a code review?","Looks good to me","Let's go to meeting","Last good test merged","Logs generated this morning","Reviewers write LGTM to approve changes."],
+["What does 'PTAL' mean?","Please take a look","Process the application later","Push to all live","Plan the architecture layer","'PTAL at my PR' = please review my pull request."],
+["'Low-hanging fruit' refers to...","Easy wins you can achieve quickly","Healthy snacks","Difficult long-term projects","Expensive solutions","Consultants often start with low-hanging fruit to show quick value."],
+["'To move the needle' means to...","Make a meaningful impact","Fix a hardware problem","Change the project name","Run a test","'This feature won't really move the needle.'"],
+["'Don't try to boil the ocean' means...","Don't attempt something unrealistically huge","Don't waste water","Don't deploy on Fridays","Don't skip testing","Focus on a realistic scope."],
+["'Bikeshedding' is...","Spending too much time on trivial details","Building a bicycle shed","A type of code branching","A fast deployment","Debating button colors while ignoring architecture is bikeshedding."],
+["'Yak shaving' refers to...","A chain of small tasks before you can do the real task","A grooming service","A cloud provider","A security test","You wanted to fix a bug, but first you had to update three tools..."],
+["A 'footgun' is...","A feature that makes it easy to hurt yourself","A weapon","A sports tool","A type of server rack","From 'shooting yourself in the foot'."],
+["A 'greenfield project' means...","Built from scratch with no legacy constraints","An environmental project","A project in a garden","A project that is over budget","The opposite is a 'brownfield' project."],
+["A 'brownfield project' means...","Building on or integrating with existing systems","A project in the countryside","A brand new startup idea","A cancelled project","Most consulting work is brownfield."],
+["'Dogfooding' means...","Using your own product internally","Feeding pets at work","Copying a competitor","Testing on animals","Short for 'eating your own dog food'."],
+["A 'single point of failure' is...","One component whose failure breaks the whole system","The best server in the cluster","A failed test","A type of backup","Redundancy helps remove single points of failure."],
+["'Bleeding edge' technology is...","The newest and riskiest","Outdated","Very cheap","Open source only","Cutting edge is advanced; bleeding edge is so new it may be unstable."],
+["'Under the hood' means...","How something works internally","In the car","Under a security policy","In the cloud","'Let me explain what happens under the hood.'"],
+["A 'deep dive' is...","A detailed, thorough analysis","A swimming lesson","A fast summary","A server crash","'Let's do a deep dive into the performance data.'"],
+["'Let's touch base next week' means...","Let's have a brief check-in","Let's play baseball","Let's end the project","Let's rewrite the code","A friendly way to schedule a catch-up."],
+["'Let's make sure we're on the same page' means...","Let's make sure we understand each other","Let's open the same document","Let's print the report","Let's stop the meeting","Used to confirm shared understanding."],
+["A 'blocker' is...","Something preventing progress","A firewall","A person who blocks emails","A type of ad","In stand-ups: 'Any blockers?'"],
+["'Heads-up' means...","An advance warning","A leadership role","A type of display","A compliment","'Just a heads-up: the system will restart at 6 PM.'"],
+["'OOO' means...","Out of office","Out of options","On online operation","Order of operations","'I'm OOO until Monday.'"],
+["'WIP' means...","Work in progress","Wireless internet protocol","Web integration platform","What I planned","'This is still a WIP.'"],
+["'TL;DR' means...","Too long; didn't read (a short summary)","Technical lead; data report","Test later; deploy right","Time left; do right now","Put the TL;DR at the top of long messages."],
+["'ELI5' means...","Explain like I'm five","Enterprise Linux Interface 5","Early launch iteration 5","Error log index 5","Ask for it when you want a simple explanation."],
+["A 'nit' in a code review is...","A minor, non-critical suggestion","A serious security flaw","A type of test","An approval","'Nit: rename this variable.'"],
+["'Spaghetti code' is...","Tangled, messy code that is hard to follow","Code written by Italians","Very clean code","Code for restaurants","Well-structured code is the opposite."],
+["'To nuke' something means to...","Delete or destroy it completely","Upgrade it","Back it up","Encrypt it","'I nuked the old environment and started again.'"],
+["'Vaporware' is...","Software that is announced but never released","A cloud product","An e-cigarette app","Very fast software","A product that exists mostly in marketing."],
+["A 'silver bullet' is...","A magic solution to a hard problem","A security tool","A fast server","A bonus payment","'There's no silver bullet for legacy modernization.'"],
+["'Kick the can down the road' means...","Postpone dealing with a problem","Fix it quickly","Escalate it","Document it","Common when teams avoid paying down tech debt."],
+["A 'war room' is...","A dedicated space or call for handling an urgent incident","A gaming lounge","A military office","A storage room","Teams open a war room during major outages."],
+["To 'sunset' a product means to...","Retire or discontinue it","Launch it","Sell it","Rename it","'We're sunsetting v1 of the API next year.'"],
+["'Plug and play' means...","It works with little or no setup","It requires a long installation","It's a gaming console","It is a type of cable only","Ready to use right away."],
+["To 'rage quit' means to...","Quit something angrily","Quit a job politely","Restart a server","Close a ticket","Common in gaming and sometimes jokingly at work."],
+["'Hand-wavy' describes...","A vague explanation lacking detail","A friendly greeting","A very precise plan","A fast algorithm","'Your estimate feels a bit hand-wavy.'"],
+["A 'fire drill' at work is...","A sudden, urgent, chaotic task","A safety rehearsal only","A planned training","A holiday party","'Another fire drill from the client again!'"],
+["A 'rubber-stamp' approval is...","An approval given without real review","A very strict approval","A digital signature","A rejected request","Avoid rubber-stamping code reviews."],
+["'Going down the rabbit hole' means...","Getting deeply absorbed in a topic","Hiding from a meeting","Finding a bug","Deleting a database","'I went down the rabbit hole reading about Kubernetes.'"],
+["Choose the correct past tense: 'We ___ the project last week.'","finished","finish","have finish","finishing","'Last week' signals simple past: finished."],
+["Complete: 'We migrated ___ AWS ___ Azure.'","from / to","on / at","of / in","by / for","migrate from X to Y."],
+["Best way to disagree politely:","I see your point, but have we considered another option?","You're wrong.","That's silly.","No.","Soften disagreement and propose alternatives."],
+["Best way to ask someone to repeat:","Could you say that again, please?","What?","Huh?","Speak louder.","Polite and clear."],
+["'Let's take this offline' means...","Let's discuss it outside this meeting","Let's turn off the internet","Let's cancel the meeting","Let's go home","Useful when a topic is too detailed for the group."],
+["An 'action item' is...","A task assigned to someone after a meeting","A movie scene","A bug","A pricing plan","Meeting notes usually list action items and owners."],
+["'Buy-in' means...","Agreement and support from stakeholders","Purchasing software","A discount","A subscription","'We need executive buy-in before we start.'"],
+["A 'value proposition' is...","The benefit a product or service promises","A tax calculation","A legal term","A software license","Why should the customer choose you?"],
+["'ROI' stands for...","Return on investment","Rate of integration","Risk of incident","Review of infrastructure","ROI measures financial benefit compared to cost."],
+["'Due diligence' means...","Careful research before a decision","Paying on time","Daily meetings","Legal fees","Done before acquisitions, contracts or migrations."],
+["A 'turnkey solution' is...","Ready to use immediately after delivery","A door lock system","An unfinished product","A complex custom build","You 'turn the key' and it works."],
+["'Onsite' work means...","Work done at the client's location","Work done from home","Work done in the cloud","Work done at night","The opposite of remote."],
+["A 'kickoff meeting' is...","The first meeting to start a project","A soccer event","The final review","A retrospective","Goals, roles and timeline are usually defined here."],
+["A 'milestone' is...","A key checkpoint in a project","A big meeting room","A software license","A bug fix","'We reached our first milestone ahead of schedule.'"],
+["A 'constraint' is...","A limitation, such as time, budget or technology","A new feature","A client request","A type of server","Consultants must work within constraints."],
+["'Compliance' means...","Following laws, rules and standards","Complaining about rules","Compiling code","Cloud computing","Examples: GDPR, LGPD, ISO 27001."],
+["'Redundancy' in infrastructure means...","Having backup components for reliability","Wasted time","Repeating the same meeting","Layoffs only","Redundancy keeps systems running if one part fails."],
+["A 'load balancer' does what?","Distributes traffic across multiple servers","Stores backups","Encrypts passwords","Writes code","It prevents one server from being overloaded."],
+["A 'container' (e.g., Docker) is...","A lightweight, portable package for running an app","A physical shipping box","A database","A programming language","Containers include the app and its dependencies."],
+["'CI/CD' stands for...","Continuous Integration / Continuous Delivery","Code Inspection / Code Deployment","Cloud Infrastructure / Cloud Data","Client Interface / Client Design","It automates building, testing and releasing software."],
+["A 'pull request' is...","A proposal to merge code changes","A request to download a file","A password reset","A support ticket","Teammates review it before merging."],
+["'Version control' tools like Git...","Track changes to code over time","Control internet speed","Control office access","Translate code","They let teams collaborate safely."],
+["A 'data breach' is...","Unauthorized access to sensitive data","A database backup","A system upgrade","A scheduled maintenance","Companies must notify affected users."],
+["A 'firewall' is...","A security system that filters network traffic","A fireproof wall","A type of encryption key","A server brand","It blocks unauthorized access."],
+["An 'outage' is...","A period when a service is not working","A planned holiday","A software update","A training session","Major outages often get a postmortem."],
+["'Root cause' means...","The underlying reason a problem happened","The admin account","The first line of code","The newest bug","Fix the root cause, not just the symptom."],
+["A 'postmortem' is...","A review of an incident to learn from it","A medical exam","A final invoice","An email draft","Good postmortems are blameless."],
+["To 'escalate' an issue means to...","Raise it to a higher level of authority","Solve it quietly","Ignore it","Delete the ticket","'I'm escalating this to the security team.'"],
+["To 'mitigate' a risk means to...","Reduce its impact or likelihood","Increase it","Ignore it","Measure it","'We mitigated the risk with backups.'"],
+["Which email closing is most professional?","Best regards,","Later,","Bye bye,","Yo,","Other good options: Kind regards, Sincerely."],
+["What does 'Please find attached' mean?","The file is attached to this email","Please search for the file","Please delete the file","The file is missing","A formal phrase used when sending attachments."],
+["Which sentence sounds the most natural in a status update?","We're on track to deliver by Friday.","We are on rail for delivering to Friday.","We stay at track Friday.","We are tracking to be Friday.","'On track' = progressing as planned."],
+["What does 'to leverage' mean in business English?","To use something to maximum advantage","To lift heavy equipment","To borrow money","To delete","'We can leverage our existing cloud infrastructure.'"],
+["What does 'end-to-end' mean?","Covering the entire process from start to finish","Only the last step","Between two servers","A type of cable","'We offer end-to-end digital transformation.'"],
+["'Seamless integration' means...","Smooth integration with no visible problems","A sewing technique","A difficult integration","A manual process","Clients love seamless experiences."]
+];
+
+
+/* Fill the gap: [sentence, RIGHT, wrong, wrong, wrong, explanation] */
+const FG=[
+["We need to ___ the application to the cloud before Q1.","migrate","mitigate","mutate","motivate","'Migrate' = move systems or data from one environment to another."],
+["Please ___ me in on the email thread.","loop","link","tie","bind","'Loop someone in' = include them in communication."],
+["The site went down because of a hardware ___.","failure","failing","fail","failed","After 'a' we need a noun: failure."],
+["Let's schedule a ___ meeting to align on the project goals.","kickoff","kickback","kicker","kickstand","A kickoff meeting starts a project."],
+["Our biggest ___ is the slow checkout process.","pain point","pain killer","pain tax","pain bar","A pain point is a specific problem users face."],
+["The system has high ___, so users wait several seconds.","latency","latitude","laterality","lateness","Latency = delay in response time."],
+["We use two-factor ___ to protect accounts.","authentication","authority","authenticity","automation","Authentication verifies identity."],
+["I'll ___ the issue to the security team.","escalate","escape","evaluate","erase","Escalate = raise to a higher level."],
+["We must ___ with GDPR regulations.","comply","complain","complete","compile","'Comply with' regulations."],
+["Please ___ the latest changes from the main branch.","pull","pole","pill","pool","In Git, you pull changes from a remote branch."],
+["The deployment failed, so we had to ___ to the previous version.","roll back","roll up","roll over","roll in","Roll back = revert."],
+["This is just a ___, not a permanent fix.","workaround","workaholic","workout","workbench","A workaround is a temporary solution."],
+["Our ___ is 99.95%, as stated in the SLA.","uptime","uptown","upload","upset","Uptime = percentage of time a service is available."],
+["We need to ___ the data before we analyze it.","normalize","novelize","nominate","narrate","Normalizing organizes data into a consistent format."],
+["I don't have the ___ to take on another project right now.","bandwidth","bandwagon","broadband","bandage","Bandwidth = capacity or time."],
+["The team will run a ___ to find the root cause of the outage.","postmortem","postcard","postscript","postpone","A postmortem analyzes what went wrong."],
+["Our tech ___ includes Python, React and PostgreSQL.","stack","stock","stick","stuck","A tech stack is the set of technologies used."],
+["Let's ___ the project into smaller tasks.","break down","break up","break in","break out","'Break down' = divide into smaller parts."],
+["She is the product ___ and prioritizes the backlog.","owner","owing","ounce","onion","The product owner manages priorities."],
+["We're slightly ___ schedule, but we can catch up.","behind","below","beneath","besides","'Behind schedule' = late."],
+["Please ___ the document before sending it to the client.","proofread","profread","prove","provide","Proofread = check for errors."],
+["The consultant gave a clear ___ of the cloud strategy.","overview","overlook","overtime","overdue","An overview is a general summary."],
+["Let's ___ the meeting for next Tuesday.","reschedule","rescue","rescind","reserve","Reschedule = set a new time."],
+["Could you ___ some light on this error?","shed","shade","shift","shore","'Shed light on' = clarify."],
+["The client wants to ___ the support to an external vendor.","outsource","outsmart","outlast","outpost","Outsource = contract work to an external company."],
+["To ___ the risk, we added backup servers.","mitigate","litigate","medicate","meditate","Mitigate = reduce the impact."],
+["We need to ___ our team with new cloud skills.","upskill","upload","uphold","upset","Upskill = teach new skills."],
+["All customer data is ___ at rest and in transit.","encrypted","enrolled","enraged","entered","Encrypted = protected by encryption."],
+["He ___ the server yesterday.","restarted","restarting","restarts","restart","'Yesterday' requires past tense."],
+["She has ___ working here for five years.","been","be","being","was","Present perfect continuous: has been working."],
+["If we ___ the cache, the app would be faster.","enabled","enable","enabling","will enable","Second conditional: If + past simple, would + verb."],
+["The new update is ___ with older versions.","compatible","comfortable","compatibly","competent","Compatible = works together."],
+["We don't have enough ___ to run this workload.","capacity","caption","captain","capsule","Capacity = the amount a system can handle."],
+["Our platform is ___ because it can serve millions of users.","scalable","scalpel","scaly","scaleless","Scalable = able to grow."],
+["She is our ___ person for cloud questions.","go-to","go-for","go-by","go-in","'Go-to person' = the one you ask first."],
+["The release is ___ for Friday.","scheduled","schedule","scheduling","schedules","Passive: is scheduled."],
+["I would ___ using a managed database service.","recommend","remind","recall","reserve","Recommend + verb-ing."],
+["The test environment is similar ___ production.","to","from","of","at","'Similar to.'"],
+["We're ___ a proof of concept for the client.","building","buildings","builder","built","Present continuous: are building."],
+["Let's ___ the details in a separate call.","sort out","sort on","sort off","sort up","'Sort out' = resolve or organize."],
+["This feature is ___ for the next release.","slated","sliced","slashed","slipped","'Slated for' = planned for."],
+["We ___ a critical vulnerability during the audit.","identified","identity","identically","identifying","Simple past."],
+["The team works in two-week ___.","sprints","sprites","springs","sprains","Agile teams work in sprints."],
+["Our dev team ___ the feature three days ahead of schedule.","delivered","delivery","deliver","delivering","Simple past."],
+["We need to ___ stakeholder buy-in first.","secure","secret","section","seclude","'Secure buy-in' = obtain support."],
+["Don't worry, we have a ___ plan if the migration fails.","contingency","continent","contagious","contention","A contingency plan = Plan B."],
+["Could you ___ this ticket to me?","assign","assert","assume","assist","Assign a ticket = give responsibility."],
+["The new dashboard gives us real-time ___ into sales.","insights","insides","incites","inputs","Insights = useful understanding from data."],
+["We should ___ the login page for mobile devices.","optimize","optional","optimism","opposite","Optimize = improve efficiency."],
+["Our consultants will ___ a full security assessment.","conduct","conduit","conclude","condemn","Conduct an assessment."],
+["The client asked for a ___ breakdown of the costs.","detailed","detail","detailing","details","Adjective needed: detailed."]
+];
+
+/* Conversations: [context, line, BEST, wrong, wrong, wrong, why] */
+const CV=[
+["Client call","Our website keeps crashing during peak hours. What should we do?","That sounds like a scalability issue. I recommend a load balancer and auto-scaling.","Just restart it, it will be fine.","I don't know, that's not my area.","Peak hours are your problem, not mine.","Diagnose, name the issue, and offer a concrete recommendation."],
+["Manager meeting","Can you finish the migration by Friday?","It's tight, but doable if we freeze the scope. I'll confirm by tomorrow.","No.","Sure, whatever.","Friday is impossible. You always ask too much.","Be honest about risk and offer conditions instead of a flat yes or no."],
+["Slack","Hey, got a minute to review my PR?","Sure, I'll take a look this afternoon and leave my comments.","Later maybe.","PRs are boring.","Why me?","Friendly, specific and gives a timeframe."],
+["Client email","Why did the system go down yesterday?","We're still running the root cause analysis. I'll send a detailed postmortem by Thursday.","Servers sometimes die.","It was probably your fault.","No idea.","Show ownership and give a clear next step with a date."],
+["Daily stand-up","Do you have any blockers?","Yes, I'm waiting on access to staging. Could you help escalate that?","No, everything is terrible.","Blockers? What is that?","I never have blockers.","State the blocker and what help you need."],
+["Client meeting","Is our data secure in the cloud?","Yes. Data is encrypted at rest and in transit, and we follow standards like ISO 27001.","The cloud is magic.","Nothing is secure anyway.","Don't worry about that.","Reassure with specific, credible details."],
+["Executive briefing","Can you explain this to a non-technical audience?","Sure. Think of an API as a waiter: it takes your order to the kitchen and brings back your food.","It's complicated, you wouldn't understand.","Read the documentation.","An API is an application programming interface for HTTP.","Use simple analogies for non-technical people."],
+["Budget discussion","This is over budget. Can we cut some features?","Absolutely. Let's prioritize the must-haves and move nice-to-haves to a later phase.","No, everything is essential.","Then pay more.","We can cut your salary.","Collaborate and offer a prioritization framework."],
+["Team chat","The build is failing again.","Let me check the logs. Do you know which commit triggered it?","Not my problem.","Builds always fail.","Just rerun it until it works.","Investigate and ask a precise question."],
+["Sales call","What's your experience with cloud migration?","I've led several migrations from on-premises to AWS, including a legacy ERP for a retail client.","I have some experience, I guess.","I read about it once.","Cloud is the future.","Concrete examples build credibility."],
+["Slack","Mind giving me a heads-up before you deploy?","Of course! I'll ping you in the channel before every release.","Why would I?","Deployments happen whenever.","Check the logs yourself.","Agree clearly and say how you'll do it."],
+["Client workshop","What's the difference between SaaS and PaaS?","SaaS is ready-to-use software, like Gmail. PaaS gives developers a platform to build and run their own apps.","They are the same thing.","SaaS is old, PaaS is new.","Google it.","Short definition + example."],
+["Design discussion","I think we should rewrite everything from scratch.","I see the appeal, but a full rewrite is risky. What if we refactor the worst parts incrementally?","That's a terrible idea.","Fine, do whatever you want.","We should buy a new company instead.","Acknowledge, show the risk, offer an alternative."],
+["Escalation call","This is unacceptable! The system is slow again!","I understand your frustration, and I apologize. I'll investigate right away and update you within the hour.","Calm down.","It's not that slow.","It's the network's fault.","Empathy first, then action and a timeframe."],
+["Quick chat","Is the staging environment stable?","Mostly. There's one flaky test, but nothing blocking. I'd say it's good to go.","Who knows?","Yes. Always. Never any problems.","Ask someone else.","Balanced and informative."],
+["Proposal review","Can you walk us through your proposal?","Of course. I'll start with the problem, then the solution, and finish with timeline and cost.","It's all in the slides.","Read it yourself.","I'd rather not.","Give a clear agenda before presenting."],
+["Video call","Sorry, could you repeat that? The connection is bad.","No problem. I'll go through it again and drop the key points in the chat too.","I already said it.","Get a better internet.","Never mind.","Patient and proactive."],
+["Code review","Let's not bikeshed on the button color. We need to ship.","Fair point. Let's pick one and iterate after launch.","Colors are the most important thing.","I will not ship until it's perfect.","You don't understand design.","Avoid wasting time on trivial decisions."],
+["Interview","Tell us about a time you solved a difficult technical problem.","Our client's API was timing out under load. I profiled the system, found a slow query, and reduced response time by 60%.","I solved many problems.","Problems solve themselves.","I can't remember.","Use the STAR approach: Situation, Task, Action, Result."],
+["Project planning","What are the biggest risks to our timeline?","The main risks are third-party API delays and limited access to test data. I suggest mitigating both early.","Everything is a risk.","There are no risks.","Ask the project manager.","Specific risks + mitigation."],
+["Negotiation","Can you reduce the price by 30%?","I can't go that low, but we can reduce the scope or phase the work to fit your budget.","Never.","Yes, no problem.","That's rude.","Protect value while offering alternatives."],
+["Networking event","So, what do you do?","I'm a technology consultant. I help companies modernize their systems and move to the cloud.","I work with computers.","Nothing much.","I'm busy.","A clear one-sentence pitch."]
+];
+
+/* Vocabulary: [word, type, meaning, example] by category */
+const VOC={
+"Cloud & Infra":[
+["scalability","noun","The ability of a system to handle growth","Scalability is key for our e-commerce platform."],
+["latency","noun","The delay before a response is received","High latency makes video calls choppy."],
+["throughput","noun","The amount of work processed in a given time","We improved throughput by 40%."],
+["uptime","noun","The time a system is operational","We guarantee 99.9% uptime."],
+["downtime","noun","The time a system is unavailable","Planned downtime is scheduled for Sunday."],
+["redundancy","noun","Backup components that ensure reliability","Redundancy prevents a single point of failure."],
+["failover","noun","Automatic switch to a backup system","Failover kicked in within seconds."],
+["load balancer","noun","A tool that distributes traffic across servers","The load balancer routes requests evenly."],
+["provisioning","noun","Setting up infrastructure resources","Automated provisioning saves hours."],
+["on-premises","adjective","Hosted on the company's own servers","They still run an on-premises data center."],
+["hybrid cloud","noun","A mix of private and public cloud","A hybrid cloud gives us flexibility."],
+["serverless","adjective","Running code without managing servers","We built the API with serverless functions."],
+["orchestration","noun","Automated coordination of services","Kubernetes handles container orchestration."],
+["bandwidth","noun","Data transfer capacity (or time capacity)","We need more bandwidth for video streaming."],
+["outage","noun","A period when a service fails","The outage lasted two hours."],
+["disaster recovery","noun","A plan to restore systems after a failure","Our disaster recovery plan is tested every year."],
+["infrastructure","noun","The foundation of hardware and software","We're modernizing our IT infrastructure."]
+],
+"Dev & Code":[
+["deploy","verb","To release software into an environment","We deploy to production every Thursday."],
+["repository","noun","A place where code is stored","Clone the repository to your laptop."],
+["branch","noun","A parallel version of code","Create a new branch for this feature."],
+["merge conflict","noun","A clash between changes in version control","I had a merge conflict in the config file."],
+["pull request","noun","A request to merge code changes","Please review my pull request."],
+["refactor","verb","To improve code structure without changing behavior","We should refactor this module."],
+["debug","verb","To find and fix errors","I spent hours debugging the login flow."],
+["endpoint","noun","A URL where an API can be accessed","The /users endpoint returns JSON."],
+["framework","noun","A reusable structure for building apps","React is a popular frontend framework."],
+["backend","noun","The server-side part of an application","He works mainly on the backend."],
+["frontend","noun","The user-facing part of an application","The frontend needs a redesign."],
+["codebase","noun","All the source code of a project","The codebase has grown a lot."],
+["deprecated","adjective","Still works but is no longer recommended","That function is deprecated."],
+["regression","noun","A bug that breaks previously working features","The update caused a regression."],
+["unit test","noun","A test for a small piece of code","Add a unit test for this function."],
+["pipeline","noun","An automated sequence of build and deploy steps","The CI/CD pipeline failed at the test stage."],
+["dependency","noun","A library or package your code relies on","Update the outdated dependencies."],
+["version control","noun","A system that tracks code changes","Git is the most used version control tool."]
+],
+"Security":[
+["encryption","noun","Encoding data so only authorized users can read it","All backups use strong encryption."],
+["authentication","noun","Verifying who a user is","Authentication requires a password and a code."],
+["authorization","noun","Defining what a user is allowed to do","Authorization rules limit access to reports."],
+["vulnerability","noun","A weakness that can be exploited","The scan found a critical vulnerability."],
+["breach","noun","An incident where data is accessed without permission","The breach exposed customer emails."],
+["firewall","noun","A system that filters network traffic","The firewall blocked suspicious requests."],
+["phishing","noun","Fake messages used to steal information","Train employees to recognize phishing."],
+["compliance","noun","Following laws and standards","Compliance with LGPD is mandatory."],
+["penetration test","noun","A simulated attack to find weaknesses","We hired a team to run a penetration test."],
+["zero trust","noun","A model that never trusts by default","Zero trust requires verification at every step."],
+["least privilege","noun","Giving users only the access they need","Apply least privilege to all accounts."]
+],
+"Data & AI":[
+["dataset","noun","A collection of data","The dataset contains five years of sales."],
+["data warehouse","noun","A central store for analytical data","Reports are built from the data warehouse."],
+["analytics","noun","Analysis of data to find insights","Analytics show where users drop off."],
+["dashboard","noun","A visual display of key metrics","The executive dashboard updates in real time."],
+["machine learning","noun","Algorithms that learn from data","Machine learning predicts customer churn."],
+["algorithm","noun","A set of steps to solve a problem","The recommendation algorithm improved sales."],
+["anomaly","noun","Something unusual in the data","The system flags any anomaly automatically."],
+["data governance","noun","Policies for managing data quality and access","Strong data governance builds trust."],
+["ETL","noun","Extract, Transform, Load: moving and preparing data","The nightly ETL job failed."],
+["insight","noun","A useful understanding gained from data","The report delivered valuable insights."]
+],
+"Consulting & Business":[
+["stakeholder","noun","Anyone with interest in a project","We must keep all stakeholders informed."],
+["deliverable","noun","A tangible output promised to a client","The first deliverable is a technical assessment."],
+["scope","noun","The boundaries of a project","Let's define the scope clearly."],
+["milestone","noun","A key checkpoint in a project","We hit the first milestone on time."],
+["roadmap","noun","A plan showing future steps","The roadmap covers the next 12 months."],
+["proof of concept","noun","A small test to prove feasibility","We built a proof of concept in two weeks."],
+["ROI","noun","Return on investment","The ROI of automation is clear."],
+["due diligence","noun","Careful investigation before a decision","We performed due diligence on the vendor."],
+["buy-in","noun","Support and agreement from others","We need buy-in from the CFO."],
+["value proposition","noun","The benefit offered to customers","Our value proposition is faster delivery."],
+["requirements","noun","Needs that a solution must meet","Let's gather the requirements."],
+["assessment","noun","An evaluation of the current state","We'll start with an infrastructure assessment."],
+["benchmark","noun","A standard used for comparison","Let's compare against the industry benchmark."],
+["best practice","noun","A proven, recommended way of doing something","Following best practices reduces risk."],
+["trade-off","noun","A compromise between two things","There's a trade-off between speed and cost."],
+["constraint","noun","A limitation such as time or budget","Budget is our main constraint."],
+["engagement","noun","A consulting project with a client","This engagement will last six months."],
+["handover","noun","Transferring a project to another team","The handover includes full documentation."],
+["leverage","verb","To use something to maximum advantage","We can leverage your existing tools."],
+["digital transformation","noun","Using technology to change how a business works","Digital transformation requires cultural change."]
+],
+"Agile & Process":[
+["sprint","noun","A short, fixed-length work cycle","Our sprint ends on Friday."],
+["backlog","noun","A prioritized list of work","Add it to the backlog."],
+["stand-up","noun","A short daily team meeting","The stand-up starts at 9:30."],
+["retrospective","noun","A meeting to reflect and improve","We discussed improvements in the retrospective."],
+["user story","noun","A short description of a feature from a user's view","Write a user story for the login page."],
+["velocity","noun","The amount of work a team completes per sprint","Our velocity increased this quarter."],
+["blocker","noun","Something that stops progress","The missing API key is a blocker."],
+["MVP","noun","Minimum Viable Product","Let's launch an MVP first."],
+["iteration","noun","One cycle of repeated improvement","We'll refine it in the next iteration."],
+["epic","noun","A large body of work split into stories","This epic includes five user stories."]
+]
+};
+
+/* Slang & idioms: [term, meaning, example] */
+const SLANG=[
+["ship it","Release or deliver the product","It's good enough. Ship it!"],
+["spin up","Quickly create or start (servers, environments)","Let's spin up a test environment."],
+["tech debt","Future cost of quick, imperfect solutions","We're drowning in tech debt."],
+["rubber duck debugging","Explaining code aloud to find bugs","I solved it by rubber duck debugging."],
+["it works on my machine","Code works locally but not elsewhere","Well, it works on my machine."],
+["LGTM","Looks good to me (approval)","LGTM, merge it."],
+["PTAL","Please take a look","PTAL at the latest changes."],
+["nit","A minor suggestion in a review","Nit: add a comment here."],
+["ping me","Send me a quick message","Ping me when it's deployed."],
+["heads-up","Advance warning","Quick heads-up: deploy at 5 PM."],
+["circle back","Return to a topic later","Let's circle back after the demo."],
+["touch base","Make brief contact","Let's touch base on Monday."],
+["low-hanging fruit","Easy wins","Start with the low-hanging fruit."],
+["move the needle","Make a real impact","Will this move the needle for revenue?"],
+["boil the ocean","Try to do something unrealistically big","Don't boil the ocean; pick one use case."],
+["deep dive","Thorough analysis","Let's do a deep dive on performance."],
+["bandwidth","Personal capacity or time","I'm out of bandwidth this week."],
+["blocker","Something stopping progress","I have one blocker."],
+["on the same page","Sharing the same understanding","Are we on the same page?"],
+["take it offline","Discuss outside the meeting","Let's take this offline."],
+["bikeshedding","Debating trivial details","We're bikeshedding about naming."],
+["yak shaving","Doing many small side tasks before the real one","I'm yak shaving: updating tools before the fix."],
+["footgun","Something that makes it easy to hurt yourself","That config option is a footgun."],
+["spaghetti code","Tangled, messy code","This legacy app is pure spaghetti code."],
+["to nuke","Delete completely","Nuke the old branch."],
+["vaporware","Announced but never released software","That feature is vaporware."],
+["silver bullet","A magic fix","There is no silver bullet."],
+["kick the can down the road","Postpone a problem","Stop kicking the can down the road."],
+["war room","A focused team space or call for an urgent incident","We opened a war room for the outage."],
+["fire drill","Sudden urgent, chaotic request","It's another fire drill from the client."],
+["hand-wavy","Vague and lacking detail","That estimate is hand-wavy."],
+["rubber-stamp","Approve without real review","Don't just rubber-stamp the pull request."],
+["rage quit","Quit angrily","He rage quit the meeting."],
+["dogfooding","Using your own product internally","We're dogfooding the new app."],
+["greenfield","A project built from scratch","It's a greenfield project, lucky us."],
+["brownfield","A project built on existing systems","It's brownfield, so expect legacy surprises."],
+["bleeding edge","The newest, riskiest technology","They run on bleeding edge tech."],
+["under the hood","How it works internally","Under the hood it uses a queue."],
+["down the rabbit hole","Getting deeply absorbed in a topic","I went down the rabbit hole of Kubernetes."],
+["sunset","Retire a product","We will sunset the old API."],
+["plug and play","Works with no complicated setup","The device is plug and play."],
+["single point of failure","One component that can bring down everything","The database is our single point of failure."],
+["ELI5","Explain like I'm five","ELI5 how DNS works."],
+["TL;DR","Too long; didn't read (short summary)","TL;DR: we need more servers."],
+["WIP","Work in progress","This doc is still a WIP."],
+["OOO","Out of office","I'll be OOO on Friday."],
+["EOD","End of day","I'll send it by EOD."],
+["ETA","Estimated time of arrival/completion","What's the ETA for the fix?"],
+["tiger team","A small expert team for a special problem","We formed a tiger team to fix performance."],
+["pain point","A specific problem users face","Slow onboarding is a big pain point."],
+["buy-in","Support from decision makers","We need buy-in from leadership."],
+["quick win","A fast, visible success","Automating reports is a quick win."],
+["scope creep","Uncontrolled project growth","Scope creep ruined our timeline."],
+["red flag","A warning sign","No backups is a red flag."],
+["game changer","Something that changes everything","Serverless was a game changer for us."],
+["gotcha","A hidden problem or catch (also 'got it')","There's one gotcha with that API."],
+["sanity check","A quick verification","Run a sanity check before release."],
+["smoke test","A basic test to see if the system works","We ran a smoke test after deploy."],
+["hot take","A bold, spontaneous opinion","My hot take: microservices are overkill."],
+["to ghost","To stop replying without explanation","The vendor ghosted us."],
+["grind","Hard, repetitive work","It's a grind, but we're almost done."]
+];
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const KEY='alisson_tech_english_hub_v1';
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+  if(!S||typeof S!=='object')S={};
+  S=Object.assign({xp:0,streak:0,last:null,daily:{},known:{},fg:{c:0,t:0},cv:{c:0,t:0},bonus:0,ls:{c:0,t:0},best:{sr:0,match:0},pt:true,rate:0.95,mis:null,misBonus:null,misDays:0},S);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800)}
+function addXp(n){S.xp+=n;save();hud();toast('+'+n+' XP')}
+const LEVELS=["Junior Associate","Associate","Analyst","Senior Analyst","Consultant","Senior Consultant","Lead Consultant","Principal","Director","Tech Legend"];
+function lvl(){const l=Math.floor(S.xp/150);return{n:l+1,name:LEVELS[Math.min(l,LEVELS.length-1)],pct:(S.xp%150)/150*100,next:150-(S.xp%150)}}
+function hud(){$('#hStreak').textContent=S.streak;$('#hXp').textContent=S.xp;$('#hLvl').textContent='Lv '+lvl().n+' · '+lvl().name}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const a=arr.slice();const r=seed===undefined?Math.random:mulberry(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ds(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayNum(){const n=new Date();return Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2024,0,1))/864e5)}
+function norm(s){return s.toLowerCase().replace(/[-_]/g,' ').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()}
+const ALLV=[];Object.keys(VOC).forEach(c=>VOC[c].forEach(v=>ALLV.push({w:v[0],t:v[1],m:v[2],e:v[3],c:c,k:'v:'+v[0]})));
+const ALLS=SLANG.map(s=>({w:s[0],t:'slang / idiom',m:s[1],e:s[2],c:'Slang',k:'s:'+s[0]}));
+
+/* generic multiple choice */
+function mc(box,o){
+  const opts=shuf([o.right].concat(o.wrongs),o.seed);
+  box.innerHTML=(o.head||'')+'<div class="q">'+o.q+'</div><div class="opts">'+opts.map((t,i)=>'<button class="opt" data-i="'+i+'">'+t+'</button>').join('')+'</div><div class="fb"></div>';
+  const btns=$$('#'+box.id+' .opt');let done=false;
+  function reveal(ok,pick){done=true;btns.forEach((b,j)=>{b.disabled=true;if(opts[j]===o.right)b.classList.add('right')});if(pick!==undefined&&!ok)btns[pick].classList.add('wrong');
+    box.querySelector('.fb').innerHTML='<div class="'+(ok?'good':'bad')+'">'+(ok?'✅ Correct! ':'❌ Not quite. ')+'<b>'+o.right+'</b><br>'+(o.exp||'')+'</div>'}
+  if(o.lock){reveal(o.lock==='ok',undefined);box.querySelector('.fb').insertAdjacentHTML('afterbegin','');return}
+  btns.forEach((b,i)=>b.onclick=()=>{if(done)return;const ok=opts[i]===o.right;reveal(ok,i);o.done&&o.done(ok)});
+}
+
+/* ===================== TABS ===================== */
+const TABS=[['home','🏠 Home'],['daily','📅 Daily Question'],['vocab','📚 Vocabulary'],['cards','🃏 Flashcards'],['gap','✍️ Fill the Gap'],['conv','💬 Conversations'],['listen','🎧 Listening'],['slang','🗣️ Slang & Idioms'],['tips','💡 Tips & Macetes'],['chal','🏆 Challenges']];
+function buildTabs(){$('#tabs').innerHTML=TABS.map(t=>'<button class="tab" data-t="'+t[0]+'">'+t[1]+'</button>').join('');
+  $$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t))}
+function go(id){try{stopSpeed()}catch(e){}$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.t===id));$$('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+id));
+  try{location.hash=id}catch(e){}
+  ({home:rHome,daily:rDaily,vocab:rVocab,cards:rCards,gap:rGap,conv:rConv,slang:rSlang,listen:rListen,tips:rTips,chal:rChal})[id]();window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ===================== HOME ===================== */
+function rHome(){
+  const h=new Date().getHours();const g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const L=lvl();const wod=ALLV[dayNum()%ALLV.length];const sod=ALLS[dayNum()%ALLS.length];
+  const doneToday=!!S.daily[ds()];const known=Object.keys(S.known).length;
+  const acc=(c,t)=>t?Math.round(c/t*100)+'%':'—';
+  $('#p-home').innerHTML=
+  '<h2>'+g+', Alisson! 👋</h2><p class="sub">Your daily space to master English for the tech consulting world.</p>'+
+  '<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><b>'+L.name+'</b> · Level '+L.n+'</div><div style="color:var(--mut)">'+L.next+' XP to next level</div></div><div class="progress"><i style="width:'+L.pct+'%"></i></div>'+
+  '<div class="row"><button class="btn" id="hDaily">'+(doneToday?'✅ Daily question done · review':'📅 Start today\'s question')+'</button><button class="btn ghost" id="hCards">🃏 Practice flashcards</button><button class="btn ghost" id="hChal">🏆 Missions & challenges</button></div></div>'+
+  '<div class="grid" style="margin-bottom:14px">'+
+  '<div class="stat"><div class="n">🔥 '+S.streak+'</div><div class="l">Day streak</div></div>'+
+  '<div class="stat"><div class="n">'+Object.keys(S.daily).length+'</div><div class="l">Daily questions answered</div></div>'+
+  '<div class="stat"><div class="n">'+known+'<span style="font-size:1rem;color:var(--mut)"> / '+(ALLV.length+ALLS.length)+'</span></div><div class="l">Cards mastered</div></div>'+
+  '<div class="stat"><div class="n">'+acc(S.fg.c,S.fg.t)+'</div><div class="l">Fill-the-gap accuracy</div></div>'+
+  '<div class="stat"><div class="n">'+acc(S.cv.c,S.cv.t)+'</div><div class="l">Conversation accuracy</div></div>'+
+  '<div class="stat"><div class="n">'+DQ.length+'</div><div class="l">Daily questions in the bank</div></div>'+'<div class="stat"><div class="n">🎯 '+misDone()+'/'+MIS.length+'</div><div class="l">Missions done today</div></div></div>'+
+  '<div class="grid"><div class="word"><span class="tag">Word of the day</span><h3>'+wod.w+' <button class="say" onclick="say(\''+wod.w.replace(/'/g,"\\'")+'\')">🔊</button></h3><div class="t">'+wod.t+' · '+wod.c+'</div><div class="pt">🇧🇷 <b>'+wod.p+'</b></div><div>'+wod.m+'</div><div class="ex">'+wod.e+'</div><div class="pt">'+wod.pe+'</div></div>'+
+  '<div class="word"><span class="tag">Slang of the day</span><h3>'+sod.w+' <button class="say" onclick="say(\''+sod.w.replace(/'/g,"\\'")+'\')">🔊</button></h3><div class="pt">🇧🇷 <b>'+sod.p+'</b></div><div>'+sod.m+'</div><div class="ex">'+sod.e+'</div><div class="pt">'+sod.pe+'</div></div></div>';
+  $('#hDaily').onclick=()=>go('daily');$('#hCards').onclick=()=>go('cards');$('#hChal').onclick=()=>go('chal');
+}
+
+/* ===================== DAILY ===================== */
+let dailyBonus=false;
+function rDaily(){
+  const today=ds();const idx=dayNum()%DQ.length;
+  const P=$('#p-daily');
+  P.innerHTML='<h2>📅 Daily Question</h2><p class="sub">A new question every day. Come back tomorrow for the next one! ('+DQ.length+' questions in the bank)</p><div class="card" id="dBox"></div><div class="mt row" id="dBtns"></div>';
+  const rec=S.daily[today];const it=DQ[idx];
+  mc($('#dBox'),{head:'<span class="tag">Question of the day · '+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'</span>',q:it[0],right:it[1],wrongs:[it[2],it[3],it[4]],exp:it[5],seed:idx*31+7,lock:rec?(rec.ok?'ok':'no'):undefined,
+    done:ok=>{
+      S.daily[today]={ok:ok,i:idx};
+      const y=new Date();y.setDate(y.getDate()-1);
+      if(S.last!==today){S.streak=(S.last===ds(y))?S.streak+1:1;S.last=today}
+      save();addXp(ok?20:5);hud();mis('dq');bonusBtn()}});
+  if(rec)bonusBtn();
+}
+function bonusBtn(){
+  $('#dBtns').innerHTML='<button class="btn ghost" id="bonus">⚡ Bonus question (+10 XP)</button>';
+  $('#bonus').onclick=()=>{
+    const P=$('#p-daily');let b=$('#bBox');if(!b){P.insertAdjacentHTML('beforeend','<div class="card mt" id="bBox"></div>');b=$('#bBox')}
+    const i=Math.floor(Math.random()*DQ.length);const it=DQ[i];
+    mc(b,{head:'<span class="tag">Bonus</span>',q:it[0],right:it[1],wrongs:[it[2],it[3],it[4]],exp:it[5],done:ok=>{if(ok){S.bonus++;addXp(10)}else addXp(2)}});
+    b.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+
+/* ===================== VOCAB / SLANG LISTS ===================== */
+let vCat='All';
+function ptChip(id){return '<span class="chip'+(S.pt!==false?' on':'')+'" id="'+id+'">🇧🇷 Translations: '+(S.pt!==false?'ON':'OFF')+'</span>'}
+function sayBtn(t){return '<button class="say" data-say="'+t.replace(/"/g,'&quot;')+'" title="Listen">🔊</button>'}
+function wordCard(w){
+  return '<div class="word"><div class="row" style="justify-content:space-between"><span class="tag">'+w.c+'</span>'+sayBtn(w.w)+'</div><h3>'+w.w+'</h3><div class="t">'+w.t+'</div><div class="pt">🇧🇷 <b>'+w.p+'</b></div><div>'+w.m+'</div><div class="ex">'+w.e+' '+sayBtn(w.e)+'</div><div class="pt">'+w.pe+'</div>'+(w.mn?'<div class="mn">💡 <b>Macete:</b> '+w.mn+'</div>':'')+'</div>'}
+function rVocab(){
+  const cats=['All'].concat(Object.keys(VOC));
+  $('#p-vocab').innerHTML='<h2>📚 Tech Vocabulary</h2><p class="sub">'+ALLV.length+' essential words with Portuguese translations, example sentences and memory tricks (macetes).</p><div class="row" style="margin-bottom:12px"><input type="search" id="vq" placeholder="Search in English or Portuguese..."> '+ptChip('ptT')+'</div><div class="row" style="margin-bottom:16px">'+cats.map(c=>'<span class="chip'+(c===vCat?' on':'')+'" data-c="'+c+'">'+c+'</span>').join('')+'</div><div class="grid" id="vList"></div>';
+  const draw=()=>{const q=norm($('#vq').value);$('#vList').className='grid'+(S.pt===false?' nopt':'');$('#vList').innerHTML=ALLV.filter(w=>(vCat==='All'||w.c===vCat)&&(!q||norm(w.w+' '+w.m+' '+w.p).includes(q))).map(wordCard).join('')||'<p class="sub">No results.</p>'};
+  $('#vq').oninput=draw;$('#ptT').onclick=()=>{S.pt=(S.pt===false);save();rVocab()};
+  $$('#p-vocab .chip[data-c]').forEach(c=>c.onclick=()=>{vCat=c.dataset.c;rVocab()});draw();
+}
+function rSlang(){
+  $('#p-slang').innerHTML='<h2>🗣️ Tech Slang & Idioms</h2><p class="sub">'+ALLS.length+' expressions you will hear in real tech teams, Slack channels and client calls, with Portuguese equivalents.</p><div class="row" style="margin-bottom:16px"><input type="search" id="sq" placeholder="Search slang in English or Portuguese..."> '+ptChip('ptS')+'</div><div class="grid" id="sList"></div>';
+  const draw=()=>{const q=norm($('#sq').value);$('#sList').className='grid'+(S.pt===false?' nopt':'');$('#sList').innerHTML=ALLS.filter(w=>!q||norm(w.w+' '+w.m+' '+w.p).includes(q)).map(wordCard).join('')||'<p class="sub">No results.</p>'};
+  $('#sq').oninput=draw;$('#ptS').onclick=()=>{S.pt=(S.pt===false);save();rSlang()};draw();
+}
+
+/* ===================== FLASHCARDS ===================== */
+const fc={deck:'all',dir:'en',list:[],i:0,flip:false};
+function fcBuild(){let l=[];if(fc.deck==='all'||fc.deck==='vocab')l=l.concat(ALLV);if(fc.deck==='all'||fc.deck==='slang')l=l.concat(ALLS);
+  if(fc.deck==='learning')l=ALLV.concat(ALLS).filter(x=>!S.known[x.k]);
+  fc.list=shuf(l);fc.i=0;fc.flip=false}
+function rCards(){
+  if(!fc.list.length)fcBuild();
+  const decks=[['all','All'],['vocab','Vocabulary'],['slang','Slang'],['learning','Still learning']];
+  $('#p-cards').innerHTML='<h2>🃏 Flashcards</h2><p class="sub">Click the card (or press Space) to flip. Choose the direction and mark what you already know.</p><div class="row" style="margin-bottom:10px">'+decks.map(d=>'<span class="chip'+(fc.deck===d[0]?' on':'')+'" data-d="'+d[0]+'">'+d[1]+'</span>').join('')+'</div><div class="row" style="margin-bottom:10px"><span class="chip'+(fc.dir==='en'?' on':'')+'" data-dir="en">English → Português</span><span class="chip'+(fc.dir==='pt'?' on':'')+'" data-dir="pt">Português → English</span></div><div id="fcArea"></div>';
+  $$('#p-cards .chip[data-d]').forEach(c=>c.onclick=()=>{fc.deck=c.dataset.d;fcBuild();rCards()});
+  $$('#p-cards .chip[data-dir]').forEach(c=>c.onclick=()=>{fc.dir=c.dataset.dir;fc.flip=false;rCards()});
+  fcDraw();
+}
+function fcDraw(){
+  const A=$('#fcArea');if(!A)return;
+  if(!fc.list.length){A.innerHTML='<div class="card center"><h3>🎉 Nothing left here!</h3><p class="sub">You mastered every card in this deck.</p></div>';return}
+  if(fc.i>=fc.list.length){A.innerHTML='<div class="card center"><h3>🏁 Round complete!</h3><p class="sub">You went through '+fc.list.length+' cards.</p><button class="btn" id="again">Shuffle & restart</button></div>';$('#again').onclick=()=>{fcBuild();fcDraw()};return}
+  const c=fc.list[fc.i];
+  const front=fc.dir==='en'?c.w:c.p;
+  const backMain=fc.dir==='en'?c.p:c.w;
+  A.innerHTML='<div class="progress"><i style="width:'+(fc.i/fc.list.length*100)+'%"></i></div><div style="color:var(--mut);text-align:center;font-size:.85rem">Card '+(fc.i+1)+' / '+fc.list.length+'</div>'+
+  '<div class="fcwrap"><div class="fc'+(fc.flip?' flip':'')+'" id="fcard"><div class="face"><span class="tag">'+c.c+'</span><div class="big mt">'+front+'</div><div class="hint">Tap to see the '+(fc.dir==='en'?'translation':'English term')+'</div></div><div class="face back"><div class="big" style="font-size:1.6rem">'+backMain+'</div><div style="margin-top:8px;font-size:.95rem">'+c.m+'</div><div style="margin-top:10px;color:#c9d2ff;border-left:3px solid #fff;padding-left:10px;text-align:left;font-size:.9rem">'+c.e+'<br><span style="color:#8be9c1">'+c.pe+'</span></div>'+(c.mn?'<div class="mn" style="margin-top:10px;text-align:left">💡 '+c.mn+'</div>':'')+'</div></div></div>'+
+  '<div class="row" style="justify-content:center"><button class="btn ghost" id="fcSay">🔊 Word</button><button class="btn ghost" id="fcSayE">🔊 Example</button><button class="btn no" id="fcNo">🔁 Still learning</button><button class="btn ok" id="fcYes">✅ I know it</button></div>';
+  $('#fcard').onclick=()=>{fc.flip=!fc.flip;$('#fcard').classList.toggle('flip',fc.flip)};
+  $('#fcSay').onclick=()=>say(c.w);
+  $('#fcSayE').onclick=()=>say(c.e);
+  $('#fcYes').onclick=()=>{if(!S.known[c.k]){S.known[c.k]=1;save();addXp(3)}mis('fc');fc.i++;fc.flip=false;fcDraw()};
+  $('#fcNo').onclick=()=>{if(S.known[c.k]){delete S.known[c.k];save()}mis('fc');fc.i++;fc.flip=false;fcDraw()};
+}
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('#p-cards').classList.contains('active')&&$('#fcard')&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#fcard').click()}});
+
+
+/* ===================== FILL THE GAP ===================== */
+const gp={mode:'choose',list:[],i:0,score:0};
+function rGap(){gp.list=shuf(FG.map((_,i)=>i)).slice(0,10);gp.i=0;gp.score=0;gapDraw()}
+function gapDraw(){
+  const P=$('#p-gap');
+  const head='<h2>✍️ Fill the Gap</h2><p class="sub">Complete each sentence with the right word. Rounds of 10 · '+FG.length+' exercises in total.</p><div class="row" style="margin-bottom:14px"><span class="chip'+(gp.mode==='choose'?' on':'')+'" data-m="choose">Choose the word</span><span class="chip'+(gp.mode==='type'?' on':'')+'" data-m="type">Type the word (hard)</span></div>';
+  if(gp.i>=gp.list.length){P.innerHTML=head+'<div class="card center"><h3>🏁 Round finished!</h3><p style="font-size:1.4rem">'+gp.score+' / '+gp.list.length+'</p><p class="sub">'+(gp.score>=9?'Outstanding, consultant level!':gp.score>=7?'Great job!':gp.score>=5?'Good, keep practicing!':'Keep going, you will improve fast!')+'</p><button class="btn" id="gNew">Play another round</button></div>';
+    $('#gNew').onclick=rGap;bindGapChips();return}
+  const it=FG[gp.list[gp.i]];
+  P.innerHTML=head+'<div class="progress"><i style="width:'+(gp.i/gp.list.length*100)+'%"></i></div><div class="card" id="gBox"></div><div class="mt" id="gNext"></div>';
+  bindGapChips();
+  const sentence=it[0].replace('___','<span class="blank">&nbsp;?&nbsp;</span>');
+  const finish=ok=>{S.fg.t++;if(ok){S.fg.c++;gp.score++;mis('fg');addXp(10)}else addXp(1);save();
+    $('#gNext').innerHTML='<button class="btn" id="gN">'+(gp.i+1>=gp.list.length?'See results':'Next →')+'</button>';$('#gN').onclick=()=>{gp.i++;gapDraw()}};
+  if(gp.mode==='choose'){mc($('#gBox'),{head:'<span class="tag">Exercise '+(gp.i+1)+' / '+gp.list.length+'</span>',q:sentence,right:it[1],wrongs:[it[2],it[3],it[4]],exp:it[5],done:finish})}
+  else{
+    $('#gBox').innerHTML='<span class="tag">Exercise '+(gp.i+1)+' / '+gp.list.length+'</span><div class="q">'+sentence+'</div><div class="row"><input type="text" id="gIn" placeholder="Type the missing word..." autocomplete="off"><button class="btn" id="gCk">Check</button></div><div class="fb" id="gFb"></div>';
+    const check=()=>{const v=$('#gIn');if(v.disabled)return;const ok=norm(v.value)===norm(it[1]);v.disabled=true;$('#gCk').disabled=true;
+      $('#gFb').innerHTML='<div class="'+(ok?'good':'bad')+'">'+(ok?'✅ Correct! ':'❌ Not quite. ')+'<b>'+it[1]+'</b><br>'+it[5]+'</div>';finish(ok)};
+    $('#gCk').onclick=check;$('#gIn').onkeydown=e=>{if(e.key==='Enter')check()};$('#gIn').focus()}
+}
+function bindGapChips(){$$('#p-gap .chip').forEach(c=>c.onclick=()=>{gp.mode=c.dataset.m;rGap()})}
+
+/* ===================== CONVERSATIONS ===================== */
+const cv={list:[],i:0,score:0};
+function rConv(){cv.list=shuf(CV.map((_,i)=>i)).slice(0,8);cv.i=0;cv.score=0;cvDraw()}
+function cvDraw(){
+  const P=$('#p-conv');
+  const head='<h2>💬 Real Conversations</h2><p class="sub">Someone says something. Choose the best, most professional response. '+CV.length+' scenarios · rounds of 8.</p>';
+  if(cv.i>=cv.list.length){P.innerHTML=head+'<div class="card center"><h3>🏁 Round finished!</h3><p style="font-size:1.4rem">'+cv.score+' / '+cv.list.length+'</p><p class="sub">'+(cv.score>=7?'You sound like a senior consultant!':cv.score>=5?'Solid communication skills!':'Review the explanations and try again.')+'</p><button class="btn" id="cNew">Play another round</button></div>';$('#cNew').onclick=rConv;return}
+  const it=CV[cv.list[cv.i]];
+  P.innerHTML=head+'<div class="progress"><i style="width:'+(cv.i/cv.list.length*100)+'%"></i></div><div class="card" id="cBox"></div><div class="mt" id="cNext"></div>';
+  mc($('#cBox'),{head:'<div class="ctx">📍 '+it[0]+' · Scenario '+(cv.i+1)+' / '+cv.list.length+'</div><div class="bubble">“'+it[1]+'”</div>',q:'How do you respond?',right:it[2],wrongs:[it[3],it[4],it[5]],exp:'💡 '+it[6],
+    done:ok=>{S.cv.t++;if(ok){S.cv.c++;cv.score++;mis('cv');addXp(15)}else addXp(2);save();
+      $('#cNext').innerHTML='<button class="btn" id="cN">'+(cv.i+1>=cv.list.length?'See results':'Next →')+'</button>';$('#cN').onclick=()=>{cv.i++;cvDraw()}}});
+}
+
+/* ===================== TRANSLATIONS (PT-BR) ===================== */
+/* PT[word] = [translation, translated example] */
+const PT={
+"scalability":["escalabilidade","Escalabilidade é fundamental para a nossa plataforma de e-commerce."],
+"latency":["latência","Alta latência deixa as chamadas de vídeo travando."],
+"throughput":["vazão / taxa de processamento","Melhoramos a vazão em 40%."],
+"uptime":["disponibilidade (tempo no ar)","Garantimos 99,9% de disponibilidade."],
+"downtime":["indisponibilidade (tempo fora do ar)","A indisponibilidade planejada está marcada para domingo."],
+"redundancy":["redundância","A redundância evita um ponto único de falha."],
+"failover":["failover (troca automática para o sistema reserva)","O failover entrou em ação em segundos."],
+"load balancer":["balanceador de carga","O balanceador de carga distribui as requisições igualmente."],
+"provisioning":["provisionamento","O provisionamento automatizado economiza horas."],
+"on-premises":["local (nos servidores da própria empresa)","Eles ainda usam um data center próprio."],
+"hybrid cloud":["nuvem híbrida","Uma nuvem híbrida nos dá flexibilidade."],
+"serverless":["sem servidor (serverless)","Construímos a API com funções serverless."],
+"orchestration":["orquestração","O Kubernetes cuida da orquestração de contêineres."],
+"bandwidth":["largura de banda (ou capacidade de tempo)","Precisamos de mais largura de banda para streaming de vídeo."],
+"outage":["queda / interrupção do serviço","A queda durou duas horas."],
+"disaster recovery":["recuperação de desastres","Nosso plano de recuperação de desastres é testado todo ano."],
+"infrastructure":["infraestrutura","Estamos modernizando nossa infraestrutura de TI."],
+"deploy":["implantar / fazer deploy","Fazemos deploy em produção toda quinta-feira."],
+"repository":["repositório","Clone o repositório no seu notebook."],
+"branch":["ramificação (branch)","Crie uma nova branch para essa funcionalidade."],
+"merge conflict":["conflito de merge","Tive um conflito de merge no arquivo de configuração."],
+"pull request":["pull request (pedido de integração de código)","Por favor, revise meu pull request."],
+"refactor":["refatorar","Deveríamos refatorar esse módulo."],
+"debug":["depurar","Passei horas depurando o fluxo de login."],
+"endpoint":["endpoint (ponto de acesso da API)","O endpoint /users retorna JSON."],
+"framework":["framework (estrutura de desenvolvimento)","React é um framework de frontend popular."],
+"backend":["backend (parte do servidor)","Ele trabalha principalmente no backend."],
+"frontend":["frontend (parte da interface)","O frontend precisa de um redesign."],
+"codebase":["base de código","A base de código cresceu muito."],
+"deprecated":["obsoleto / descontinuado","Essa função está obsoleta."],
+"regression":["regressão","A atualização causou uma regressão."],
+"unit test":["teste unitário","Adicione um teste unitário para essa função."],
+"pipeline":["pipeline (esteira automatizada)","O pipeline de CI/CD falhou na etapa de testes."],
+"dependency":["dependência","Atualize as dependências desatualizadas."],
+"version control":["controle de versão","Git é a ferramenta de controle de versão mais usada."],
+"encryption":["criptografia","Todos os backups usam criptografia forte."],
+"authentication":["autenticação","A autenticação exige senha e um código."],
+"authorization":["autorização","As regras de autorização limitam o acesso aos relatórios."],
+"vulnerability":["vulnerabilidade","A varredura encontrou uma vulnerabilidade crítica."],
+"breach":["vazamento / violação de dados","O vazamento expôs e-mails de clientes."],
+"firewall":["firewall","O firewall bloqueou requisições suspeitas."],
+"phishing":["phishing (golpe por mensagem falsa)","Treine os funcionários para reconhecer phishing."],
+"compliance":["conformidade","A conformidade com a LGPD é obrigatória."],
+"penetration test":["teste de intrusão (pentest)","Contratamos uma equipe para fazer um teste de intrusão."],
+"zero trust":["confiança zero","Confiança zero exige verificação em cada etapa."],
+"least privilege":["privilégio mínimo","Aplique o privilégio mínimo em todas as contas."],
+"dataset":["conjunto de dados","O conjunto de dados contém cinco anos de vendas."],
+"data warehouse":["data warehouse (armazém de dados)","Os relatórios são construídos a partir do data warehouse."],
+"analytics":["análise de dados (analytics)","A análise de dados mostra onde os usuários desistem."],
+"dashboard":["painel (dashboard)","O painel executivo atualiza em tempo real."],
+"machine learning":["aprendizado de máquina","O aprendizado de máquina prevê o cancelamento de clientes."],
+"algorithm":["algoritmo","O algoritmo de recomendação aumentou as vendas."],
+"anomaly":["anomalia","O sistema sinaliza qualquer anomalia automaticamente."],
+"data governance":["governança de dados","Uma boa governança de dados gera confiança."],
+"ETL":["ETL (extrair, transformar e carregar dados)","O job de ETL noturno falhou."],
+"insight":["insight (percepção útil)","O relatório trouxe insights valiosos."],
+"stakeholder":["parte interessada","Precisamos manter todas as partes interessadas informadas."],
+"deliverable":["entregável","O primeiro entregável é uma avaliação técnica."],
+"scope":["escopo","Vamos definir o escopo claramente."],
+"milestone":["marco","Atingimos o primeiro marco no prazo."],
+"roadmap":["roteiro / plano de evolução","O roteiro cobre os próximos 12 meses."],
+"proof of concept":["prova de conceito","Construímos uma prova de conceito em duas semanas."],
+"ROI":["retorno sobre o investimento","O retorno sobre o investimento da automação é claro."],
+"due diligence":["diligência prévia (análise antes de decidir)","Fizemos uma diligência prévia sobre o fornecedor."],
+"buy-in":["apoio / adesão","Precisamos do apoio do CFO."],
+"value proposition":["proposta de valor","Nossa proposta de valor é entrega mais rápida."],
+"requirements":["requisitos","Vamos levantar os requisitos."],
+"assessment":["avaliação / diagnóstico","Vamos começar com um diagnóstico da infraestrutura."],
+"benchmark":["referência de mercado (benchmark)","Vamos comparar com o benchmark do setor."],
+"best practice":["boa prática","Seguir boas práticas reduz riscos."],
+"trade-off":["troca / compromisso entre duas coisas","Existe um trade-off entre velocidade e custo."],
+"constraint":["restrição","O orçamento é nossa principal restrição."],
+"engagement":["projeto de consultoria (contrato)","Este projeto vai durar seis meses."],
+"handover":["transição / repasse","A transição inclui documentação completa."],
+"leverage":["alavancar / aproveitar","Podemos aproveitar suas ferramentas existentes."],
+"digital transformation":["transformação digital","A transformação digital exige mudança cultural."],
+"sprint":["sprint (ciclo curto de trabalho)","Nossa sprint termina na sexta."],
+"backlog":["backlog (lista de pendências priorizadas)","Adicione isso ao backlog."],
+"stand-up":["reunião diária (daily)","A daily começa às 9h30."],
+"retrospective":["retrospectiva","Discutimos melhorias na retrospectiva."],
+"user story":["história de usuário","Escreva uma história de usuário para a página de login."],
+"velocity":["velocidade (da equipe)","Nossa velocidade aumentou neste trimestre."],
+"blocker":["impedimento","A chave de API ausente é um impedimento."],
+"MVP":["MVP (produto mínimo viável)","Vamos lançar um MVP primeiro."],
+"iteration":["iteração","Vamos refinar isso na próxima iteração."],
+"epic":["épico (grande bloco de trabalho)","Este épico inclui cinco histórias de usuário."]
+};
+const PTS={
+"ship it":["lance! / entregue! (coloque no ar)","Está bom o suficiente. Manda pra produção!"],
+"spin up":["subir / criar rapidamente","Vamos subir um ambiente de teste."],
+"tech debt":["dívida técnica","Estamos afogados em dívida técnica."],
+"rubber duck debugging":["depurar explicando para um patinho de borracha","Resolvi explicando o código em voz alta, o famoso patinho de borracha."],
+"it works on my machine":["na minha máquina funciona","Bom, na minha máquina funciona."],
+"LGTM":["me parece bom (aprovado)","Me parece bom, pode fazer o merge."],
+"PTAL":["por favor, dê uma olhada","Dê uma olhada nas últimas mudanças, por favor."],
+"nit":["detalhe pequeno (sugestão menor)","Detalhe: adicione um comentário aqui."],
+"ping me":["me chama / me dá um toque","Me avisa quando for implantado."],
+"heads-up":["aviso prévio","Aviso rápido: deploy às 17h."],
+"circle back":["retomar depois","Vamos retomar isso depois da demo."],
+"touch base":["dar um alinhamento rápido","Vamos nos alinhar na segunda."],
+"low-hanging fruit":["vitórias fáceis","Vamos começar pelas vitórias fáceis."],
+"move the needle":["gerar impacto real","Isso vai gerar impacto real na receita?"],
+"boil the ocean":["tentar abraçar o mundo","Não tente abraçar o mundo; escolha um caso de uso."],
+"deep dive":["análise aprofundada","Vamos fazer uma análise aprofundada de desempenho."],
+"bandwidth":["disponibilidade / capacidade de tempo","Estou sem disponibilidade nesta semana."],
+"blocker":["impedimento","Tenho um impedimento."],
+"on the same page":["alinhados / na mesma página","Estamos alinhados?"],
+"take it offline":["resolver fora da reunião","Vamos resolver isso fora da reunião."],
+"bikeshedding":["discutir detalhes irrelevantes","Estamos perdendo tempo discutindo nomes."],
+"yak shaving":["tarefas paralelas intermináveis antes da tarefa real","Estou nessa de tarefas paralelas: atualizando ferramentas antes da correção."],
+"footgun":["armadilha que te faz dar tiro no pé","Essa opção de configuração é um tiro no pé."],
+"spaghetti code":["código macarrão (bagunçado)","Esse sistema legado é puro código macarrão."],
+"to nuke":["apagar de vez","Apague a branch antiga de vez."],
+"vaporware":["promessa que nunca saiu do papel","Essa funcionalidade é só promessa."],
+"silver bullet":["bala de prata","Não existe bala de prata."],
+"kick the can down the road":["empurrar com a barriga","Pare de empurrar o problema com a barriga."],
+"war room":["sala de crise","Abrimos uma sala de crise para a queda."],
+"fire drill":["correria urgente","É mais uma correria do cliente."],
+"hand-wavy":["vago, sem embasamento","Essa estimativa está meio vaga."],
+"rubber-stamp":["aprovar sem revisar de verdade","Não aprove o pull request só por aprovar."],
+"rage quit":["sair furioso","Ele saiu furioso da reunião."],
+"dogfooding":["usar o próprio produto internamente","Estamos usando o novo app internamente."],
+"greenfield":["projeto do zero","É um projeto do zero, que sorte a nossa."],
+"brownfield":["projeto sobre sistemas existentes","É um projeto sobre sistemas existentes, espere surpresas do legado."],
+"bleeding edge":["tecnologia de ponta (arriscada)","Eles rodam com tecnologia de ponta."],
+"under the hood":["por baixo dos panos","Por baixo dos panos, ele usa uma fila."],
+"down the rabbit hole":["mergulhar fundo sem perceber","Mergulhei fundo em Kubernetes."],
+"sunset":["aposentar / descontinuar","Vamos descontinuar a API antiga."],
+"plug and play":["pronto para usar","O dispositivo é pronto para usar."],
+"single point of failure":["ponto único de falha","O banco de dados é nosso ponto único de falha."],
+"ELI5":["explica como se eu tivesse 5 anos","Explica como se eu tivesse cinco anos como o DNS funciona."],
+"TL;DR":["resumindo (longo demais; não li)","Resumindo: precisamos de mais servidores."],
+"WIP":["trabalho em andamento","Este documento ainda está em andamento."],
+"OOO":["fora do escritório","Estarei fora do escritório na sexta."],
+"EOD":["até o fim do dia","Mando até o fim do dia."],
+"ETA":["previsão de conclusão","Qual é a previsão de conclusão da correção?"],
+"tiger team":["equipe de elite para um problema específico","Formamos uma equipe de elite para corrigir o desempenho."],
+"pain point":["ponto de dor (problema do cliente)","Onboarding lento é uma grande dor."],
+"buy-in":["apoio / adesão","Precisamos do apoio da liderança."],
+"quick win":["vitória rápida","Automatizar relatórios é uma vitória rápida."],
+"scope creep":["aumento descontrolado do escopo","O aumento do escopo arruinou nosso prazo."],
+"red flag":["sinal de alerta","Não ter backups é um sinal de alerta."],
+"game changer":["virada de jogo","Serverless foi uma virada de jogo para nós."],
+"gotcha":["pegadinha","Tem uma pegadinha com essa API."],
+"sanity check":["verificação rápida de sanidade","Faça uma verificação rápida antes do release."],
+"smoke test":["teste de fumaça (teste básico)","Rodamos um teste de fumaça depois do deploy."],
+"hot take":["opinião polêmica e espontânea","Minha opinião polêmica: microsserviços são exagero."],
+"to ghost":["sumir sem dar resposta","O fornecedor sumiu sem dar resposta."],
+"grind":["batalha diária / rotina pesada","É uma batalha, mas estamos quase lá."]
+};
+/* Macetes: memory tricks (PT-BR) */
+const MN={
+"latency":"Parece 'latência' em português: é o tempo que o sistema fica 'latejando' antes de responder.",
+"throughput":"THROUGH (através) + PUT (colocar): quanto trabalho você consegue colocar através do sistema.",
+"uptime":"UP (de pé / no ar) + TIME (tempo) = tempo no ar.",
+"downtime":"DOWN (derrubado) + TIME = tempo fora do ar.",
+"failover":"FAIL (falhou) + OVER (passa para o outro): falhou, passa para o reserva.",
+"bandwidth":"BAND (faixa) + WIDTH (largura) = largura da faixa de dados.",
+"deploy":"Pense em 'desdobrar tropas': de-ploy = abrir e espalhar o software no ambiente.",
+"repository":"Mesmo som de 'repositório' em português: onde se guarda o código.",
+"refactor":"RE + FACTOR: 'fatorar de novo', como na matemática, o resultado é o mesmo, a forma é melhor.",
+"deprecated":"Em tech não é só 'depreciado' (financeiro): significa 'obsoleto, evite usar'.",
+"phishing":"Pronuncia-se igual 'fishing' (pescaria): o golpista joga a isca e espera alguém morder.",
+"compliance":"Vem de 'comply' (cumprir): estar em conformidade é cumprir as regras.",
+"breach":"Rima com 'beach' (praia): imagine o mar rompendo o muro de segurança.",
+"encryption":"Parece 'encriptação': crypt = secreto, a mensagem vira um código.",
+"authentication":"AuthenTIcation: T de 'identidade'. Quem é você?",
+"authorization":"AuthORization: 'ordem'. O que você tem permissão para fazer?",
+"insight":"IN + SIGHT = 'visão de dentro': enxergar além do óbvio.",
+"dashboard":"DASH (painel do carro) + BOARD (quadro): o painel do carro do negócio.",
+"anomaly":"A + NOMALY: 'norma'. Algo fora da norma.",
+"stakeholder":"STAKE (estaca / aposta) + HOLDER (quem segura): quem tem algo em jogo no projeto.",
+"deliverable":"DELIVER (entregar) + ABLE: algo 'entregável'.",
+"milestone":"MILE (milha) + STONE (pedra): o marco na estrada.",
+"scope":"Igual a 'escopo' em português: os limites do projeto.",
+"buy-in":"BUY IN = 'comprar a ideia': quem apoia, 'comprou' o projeto.",
+"leverage":"LEVER = alavanca. Leverage = usar a alavanca.",
+"trade-off":"TRADE (trocar) + OFF: troco uma coisa para ganhar outra.",
+"sprint":"Corrida curta de velocidade: ciclos curtos de trabalho.",
+"backlog":"BACK (atrás) + LOG (registro): o que ficou 'para trás' na fila.",
+"blocker":"BLOCK = bloquear. Blocker = quem (ou o que) te bloqueia.",
+"stand-up":"STAND UP = ficar de pé: reunião tão rápida que ninguém senta.",
+"bikeshedding":"História: um comitê passou horas discutindo o abrigo de bicicletas e esqueceu da usina nuclear.",
+"yak shaving":"Para trocar uma lâmpada você precisa... raspar um iaque. Tarefa dentro de tarefa dentro de tarefa.",
+"footgun":"FOOT (pé) + GUN (arma): arma para dar tiro no próprio pé.",
+"ship it":"Pense em navio: 'ship' = despachar a carga. Mande o produto para o mundo.",
+"spin up":"Como ligar um motor e acelerar: SPIN UP = ligar rápido.",
+"circle back":"Fazer um círculo e voltar ao ponto de partida.",
+"low-hanging fruit":"Fruta baixa na árvore: dá para pegar sem escada.",
+"kick the can down the road":"Chutar a latinha para frente: o problema continua, só foi adiado.",
+"tech debt":"Dívida: usa agora, paga com juros depois.",
+"vaporware":"VAPOR + WARE: produto que virou fumaça.",
+"smoke test":"Liga o aparelho: se sair fumaça, nem adianta testar o resto.",
+"single point of failure":"Uma única corda segurando tudo: se romper, cai tudo.",
+"red flag":"Bandeira vermelha na praia: perigo.",
+"gotcha":"Vem de 'I got you!' (peguei você!) = pegadinha.",
+"sunset":"Pôr do sol: o produto se despede.",
+"to ghost":"Fantasma: some sem deixar rastros.",
+"touch base":"Do beisebol: tocar a base para ficar seguro. Manter contato.",
+"heads-up":"Levante a cabeça (head up): fique atento, vem coisa por aí.",
+"LGTM":"Looks Good To Me: leia as letras L-G-T-M.",
+"TL;DR":"Too Long; Didn't Read: coloque o resumo no topo.",
+"war room":"Sala de guerra: todo mundo junto até a crise acabar.",
+"rubber duck debugging":"Explique o código em voz alta para um patinho de borracha: você acha o bug sozinho."
+};
+ALLV.forEach(w=>{const t=PT[w.w]||['',''];w.p=t[0];w.pe=t[1];w.mn=MN[w.w]||''});
+ALLS.forEach(w=>{const t=PTS[w.w]||['',''];w.p=t[0];w.pe=t[1];w.mn=MN[w.w]||''});
+
+/* ===================== LISTENING DATA ===================== */
+/* [transcript, question, RIGHT, wrong, wrong, wrong, PT translation] */
+const LS=[
+["Hi everyone, quick update. The deployment is scheduled for Thursday at six in the evening, and we expect about ten minutes of downtime.","When is the deployment?","Thursday at 6 PM","Tuesday at 6 AM","Friday at 10 PM","Thursday at 6 AM","Oi, pessoal, atualização rápida. O deploy está marcado para quinta às 18h e esperamos cerca de dez minutos de indisponibilidade."],
+["We found a critical vulnerability in the login page. The security team is already working on a hotfix, and we will share a postmortem tomorrow.","What is the security team doing right now?","Working on a hotfix","Writing the postmortem","Shutting down the site","Hiring new engineers","Encontramos uma vulnerabilidade crítica na página de login. O time de segurança já está trabalhando em um hotfix e compartilharemos um postmortem amanhã."],
+["The client wants to cut the budget by twenty percent, but they still need the mobile app delivered before the end of the quarter.","What does the client still need?","The mobile app before quarter end","A new website","A bigger budget","More meetings","O cliente quer cortar o orçamento em vinte por cento, mas ainda precisa do aplicativo móvel entregue antes do fim do trimestre."],
+["I am blocked on the API integration because I do not have access to the staging environment yet. Could someone from IT help me today?","Why is the speaker blocked?","No access to staging","The API is deprecated","The tests are failing","The client is unavailable","Estou impedido na integração da API porque ainda não tenho acesso ao ambiente de homologação. Alguém de TI pode me ajudar hoje?"],
+["Our uptime last month was ninety-nine point nine five percent, which is above the SLA target of ninety-nine point nine.","How was the uptime compared with the SLA?","Above the target","Below the target","Exactly the same","It was not measured","Nossa disponibilidade no mês passado foi de 99,95%, acima da meta de 99,9% do SLA."],
+["Let us circle back on pricing after the demo. For now, I would like to walk you through the architecture.","What will they discuss first?","The architecture","The pricing","The hiring plan","The contract","Vamos retomar o preço depois da demo. Por enquanto, gostaria de apresentar a arquitetura."],
+["The migration will take about three weeks. The biggest risk is data quality, so we will start with a proof of concept next Monday.","When does the proof of concept start?","Next Monday","In three weeks","Tomorrow","After the migration","A migração levará cerca de três semanas. O maior risco é a qualidade dos dados, então começaremos com uma prova de conceito na próxima segunda."],
+["Could you please review my pull request before the end of the day? It is a small change, mostly nits about naming.","What kind of changes are in the pull request?","Small naming changes","A major rewrite","Security fixes","A new database","Você poderia revisar meu pull request até o fim do dia? É uma mudança pequena, principalmente detalhes de nomenclatura."],
+["Unfortunately, the server crashed at two in the morning because of a memory leak. We restarted it and added monitoring so we can catch this earlier.","What caused the crash?","A memory leak","A cyberattack","A power failure","A deleted database","Infelizmente, o servidor caiu às duas da manhã por causa de um vazamento de memória. Reiniciamos e adicionamos monitoramento para detectar isso mais cedo."],
+["Thanks for joining. Today we have three topics: the sprint review, the new backlog priorities, and the upcoming holiday schedule.","How many topics are on the agenda?","Three","Two","Five","Seven","Obrigado por participar. Hoje temos três tópicos: a revisão da sprint, as novas prioridades do backlog e a agenda de feriados."],
+["I would recommend moving to a serverless architecture. It scales automatically and you only pay for what you use.","Why does the speaker recommend serverless?","It scales automatically and charges by use","It is completely free","It needs no code","It is more secure than anything else","Eu recomendaria migrar para uma arquitetura serverless. Ela escala automaticamente e você só paga pelo que usa."],
+["The dashboard shows an anomaly in last night's data. Sales dropped by forty percent between midnight and three in the morning.","What did the dashboard show?","A drop in sales overnight","A spike in traffic","A new customer","A security breach","O painel mostra uma anomalia nos dados da noite passada. As vendas caíram quarenta por cento entre meia-noite e três da manhã."],
+["Our team will present the roadmap on Friday. After that, we will collect feedback from all stakeholders and update the plan.","What happens after the presentation?","They collect stakeholder feedback","They sign the contract","They launch the product","They cancel the project","Nossa equipe apresentará o roteiro na sexta. Depois, coletaremos feedback de todas as partes interessadas e atualizaremos o plano."],
+["To reset your password, click on Forgot Password, enter your email, and follow the link we send you within fifteen minutes.","How long is the link valid?","Fifteen minutes","Fifty minutes","One day","Five minutes","Para redefinir sua senha, clique em Esqueci a senha, digite seu e-mail e siga o link que enviaremos em até quinze minutos."],
+["I will be out of office from Monday to Wednesday. For urgent issues, please ping Maria, and I will reply as soon as I am back.","Who should you contact for urgent issues?","Maria","The speaker","The manager","Nobody","Estarei fora do escritório de segunda a quarta. Para assuntos urgentes, chame a Maria, e responderei assim que voltar."],
+["We need to roll back the release. The new version broke the checkout and customers cannot complete their purchases.","What is the problem?","The checkout is broken","The login is slow","Emails are not being sent","The prices are wrong","Precisamos fazer rollback do release. A nova versão quebrou o checkout e os clientes não conseguem concluir as compras."]
+];
+
+/* ===================== TIPS & MACETES ===================== */
+/* [category, title, body (PT-BR), English example] */
+const TIPS=[
+["Macetes","-ção → -tion","Quase toda palavra em português terminada em -ção tem par em inglês terminado em -tion:\ninformação → information\nsolução → solution\nmigração → migration\nintegração → integration\n⚠️ A pronúncia é 'shun', não 'tion'.","We need a better integration solution."],
+["Macetes","-dade → -ty","Palavras em -dade viram -ty:\ndisponibilidade → availability\nescalabilidade → scalability\nprioridade → priority\ncapacidade → capacity\nO acento muda de lugar: avaiLAbility, scalaBIlity.","Availability is our top priority."],
+["Macetes","-ável / -ível → -able / -ible","escalável → scalable\nflexível → flexible\ncompatível → compatible\nconfiável → reliable (⚠️ não existe 'confidable')","Our platform is scalable and reliable."],
+["Macetes","Advérbios com -ly","Muitos advérbios terminam em -ly: quickly, carefully, normally.\n⚠️ Exceções: fast, hard e late não ganham -ly quando significam rápido, duro e tarde.\nhardly = quase não; lately = ultimamente.","The team works hard and delivers fast."],
+["Macetes","Cognatos de tecnologia","Muita palavra de TI é quase igual ao português: software, hardware, firewall, backup, login, design, internet.\n⚠️ 'data' = dados. 'date' = data de calendário.","Please back up the data before the update."],
+["Macetes","Phrasal verbs em grupos","Aprenda por tema:\nset up = configurar\nroll out = lançar gradualmente\nlook into = investigar\nrun into = esbarrar em\ncome up with = propor / ter uma ideia\nfollow up = dar seguimento\nsign off = aprovar / encerrar","Let me look into it and follow up tomorrow."],
+["Macetes","Aprenda colocações (collocations)","Memorize o bloco, não a palavra solta:\nmake a decision (não 'do')\ndo research\ntake a look\nrun a test\nraise an issue\nmeet a deadline\naddress a concern","We need to make a decision before we meet the deadline."],
+["Macetes","Regra das 3 frases","Para cada palavra nova, escreva 3 frases suas:\n1) sobre seu trabalho\n2) sobre um cliente\n3) sobre um problema real\nO cérebro lembra muito mais do que é pessoal.","The latency is too high for our customers in Europe."],
+["Falsos cognatos","actually ≠ atualmente","actually = na verdade\natualmente = currently / nowadays","Actually, we are currently migrating to the cloud."],
+["Falsos cognatos","eventually ≠ eventualmente","eventually = no fim das contas, com o tempo\neventualmente (às vezes) = occasionally","Eventually, the bug will be fixed."],
+["Falsos cognatos","pretend ≠ pretender","pretend = fingir\npretender = intend to / plan to","I plan to finish the report today. (não 'I pretend')"],
+["Falsos cognatos","attend ≠ atender","attend = comparecer, participar\natender (cliente/telefone) = serve / answer","Can you attend the kickoff meeting tomorrow?"],
+["Falsos cognatos","realize ≠ realizar","realize = perceber, se dar conta\nrealizar (fazer) = carry out / accomplish","I just realized we forgot the backup."],
+["Falsos cognatos","library ≠ livraria","library = biblioteca (também de código!)\nlivraria = bookstore","We use an open-source library for charts."],
+["Falsos cognatos","resume ≠ resumir","resume (verbo) = retomar\nrésumé / resume (substantivo) = currículo\nresumir = summarize","Let's resume the meeting after lunch."],
+["Falsos cognatos","parents ≠ parentes","parents = pais (pai e mãe)\nparentes = relatives","My parents live in Paraná."],
+["Falsos cognatos","sensible ≠ sensível","sensible = sensato\nsensível = sensitive","That is a sensible approach to the migration."],
+["Falsos cognatos","agenda ≠ agenda","agenda (reunião) = pauta\nagenda (compromissos) = calendar / planner","What's on the agenda for today's meeting?"],
+["Falsos cognatos","comprehensive ≠ compreensivo","comprehensive = abrangente, completo\ncompreensivo (alguém) = understanding","We delivered a comprehensive security report."],
+["Falsos cognatos","college ≠ colégio","college = faculdade\ncolégio = school / high school","I studied computer science in college."],
+["Falsos cognatos","audience ≠ audiência","audience = público\naudiência (judicial) = hearing","The audience asked many questions about security."],
+["Pronúncia","Terminações -ed","Três sons:\n/t/ depois de sons surdos: fixed, pushed, stopped\n/d/ depois de sons sonoros: deployed, enabled, logged\n/id/ depois de t ou d: updated, needed, started\n⚠️ Nunca diga 'deploy-edi'.","We deployed, fixed and updated the system."],
+["Pronúncia","Não acrescente vogal no final","Em português as palavras terminam em vogal; em inglês terminam em consoante.\ncommit ≠ 'comiti'\ngit ≠ 'giti'\nSlack ≠ 'Slaki'\nSolte o som da consoante e pare.","Please commit your changes to Git."],
+["Pronúncia","Palavras de tecnologia","cache = 'cash'\nqueue = 'kiu'\ndata = 'DEI-ta'\nLinux = 'LI-nuks'\nGUI = 'GUI-i'\nnginx = 'engine-ex'\ndaemon = 'DI-mon'\nsudo = 'SU-dou'\nschedule (EUA) = 'SKE-djul'","Clear the cache and restart the queue."],
+["Pronúncia","Sílaba forte (stress)","Acento errado confunde:\nDEvelop / deVELopment\nANalyze / aNALysis\ncon-SUL-tant\nen-gi-NEER\nvul-ne-ra-BI-li-ty\nAR-ki-tek-cher\nDEI-ta-beis","The consultant analyzed the database architecture."],
+["Pronúncia","O som do 'th'","Coloque a ponta da língua entre os dentes.\nSurdo (sem vibrar): think, through, thread, throughput\nSonoro (vibra): this, that, the, they\n⚠️ Não troque por 's' ou 'f'.","Think through the throughput of this system."],
+["Pronúncia","O R americano","Não é o 'rr' do português. A língua fica levemente curvada, sem encostar no céu da boca.\nserver, error, router, report, firewall","The server returned an error."],
+["Pronúncia","Plural com -s","-s final pode ser /z/ ou /s/:\n/z/: servers, systems, users, bugs\n/s/: tests, projects, backups\nNão pronuncie 'serverss' nem 'servi'.","Our servers and systems are monitored 24/7."],
+["Pronúncia","Vogais curtas e longas","ship / sheep\nbit / beat\nfill / feel\npull / pool\nA vogal longa dura mais: 'feel' ≠ 'fill'.","Please fill in the form and feel free to ask."],
+["Pronúncia","Siglas em inglês","API = ei-pi-ái\nAWS = ei-dábliu-és\nCI/CD = si-ái / si-dí\nSQL = es-kiu-él ou 'SI-kuel'\nUI = iu-ái\nUX = iu-éx\nGCP = dji-si-pi","The API runs on AWS and uses SQL."],
+["Emails","Abertura","I hope you are doing well.\nThank you for getting back to me.\nI am writing to follow up on...\nI am reaching out regarding...","I am writing to follow up on our call yesterday."],
+["Emails","Pedidos educados","Could you please send me...?\nWould it be possible to...?\nI would appreciate it if you could...\nCould you let me know by Friday?","Would it be possible to share the architecture diagram?"],
+["Emails","Anexos","Please find attached...\nI have attached the report for your review.\nThe document is attached for your reference.","Please find attached the project proposal."],
+["Emails","Pedir desculpas por atraso","Apologies for the delayed response.\nSorry for the late reply.\nThank you for your patience.","Apologies for the delayed response. I was in meetings all day."],
+["Emails","Urgência educada","Could we get this by end of day Friday?\nAt your earliest convenience.\nThis is time-sensitive, so I would appreciate a quick reply.","Could you confirm by end of day Friday?"],
+["Emails","Más notícias","Unfortunately, we have run into an issue.\nWe are working on a fix and will keep you posted.\nWe apologize for the inconvenience.","Unfortunately, we have run into an issue with the deployment."],
+["Emails","Fechamento","Let me know if you have any questions.\nLooking forward to hearing from you.\nBest regards, / Kind regards, / Sincerely,","Looking forward to hearing from you. Best regards, Alisson"],
+["Emails","Assuntos (subject lines)","Follow-up: Cloud Migration Plan\nAction required: Approval needed by Friday\nUpdate: Project Status Week 12\nQuestion about API access","Subject: Action required: Approval needed by Friday"],
+["Reuniões","Começar","Let's get started.\nShall we begin?\nThe goal of today's meeting is to...\nWe have a full agenda today.","Let's get started. The goal of today's meeting is to review the roadmap."],
+["Reuniões","Dar sua opinião","In my opinion...\nFrom my perspective...\nI believe we should...\nI would suggest that we...","From my perspective, we should start with a pilot."],
+["Reuniões","Pedir esclarecimento","Could you elaborate on that?\nJust to clarify, do you mean...?\nLet me rephrase that.\nCould you give me an example?","Just to clarify, do you mean the staging environment?"],
+["Reuniões","Interromper com educação","Sorry to interrupt, but...\nIf I may add something...\nCan I jump in here?","Sorry to interrupt, but I have a quick question."],
+["Reuniões","Discordar com educação","I see your point, however...\nI am not sure I agree because...\nHave we considered another option?","I see your point, however, the cost could be higher."],
+["Reuniões","Ganhar tempo","Let me check and get back to you.\nThat is a great question. Let me think.\nI do not have that information right now.","Let me check and get back to you by tomorrow."],
+["Reuniões","Apresentar","I would like to walk you through...\nLet's move on to the next slide.\nAs you can see on this chart...\nTo summarize...","As you can see on this chart, latency dropped by 30%."],
+["Reuniões","Encerrar","To wrap up...\nLet's recap the action items.\nThank you, everyone, for your time.\nI will send the meeting notes by end of day.","Let's recap the action items. I will send the notes by end of day."],
+["Erros comuns","I have 30 years ✗","Correto: I am 30 years old.\nEm inglês, idade usa o verbo to be, não to have.","I am 35 years old."],
+["Erros comuns","I am agree ✗","Correto: I agree.\n'Agree' já é verbo, não precisa de 'am'.","I agree with your proposal."],
+["Erros comuns","Make a question ✗","Correto: ask a question.\nTambém: do a decision ✗ → make a decision.","Can I ask a question?"],
+["Erros comuns","Depend of ✗","Correto: depend on.\nOutros: interested in, good at, afraid of, responsible for.","It depends on the budget."],
+["Erros comuns","Discuss about ✗","Correto: discuss the topic (sem 'about').\nOu: talk about the topic.","We need to discuss the budget."],
+["Erros comuns","Informations / advices ✗","Information, advice, feedback e software são incontáveis: não têm plural.\nUse 'a piece of advice' ou 'some information'.","I need some information and a piece of advice."],
+["Erros comuns","He don't ✗","Terceira pessoa do singular: he / she / it + doesn't (e verbo sem -s).","He doesn't work on the weekend."],
+["Erros comuns","I work here since 2020 ✗","Ação que começou no passado e continua: present perfect.\nCorreto: I have worked here since 2020 / for six years.","I have been working here for six years."],
+["Erros comuns","People is ✗","'People' é plural: people are.","People are the key to digital transformation."],
+["Erros comuns","Explain me ✗","Correto: explain it to me.\nOutros: say it to me / tell me.","Could you explain it to me again?"],
+["Erros comuns","Exists a bug ✗","Para 'tem / existe' use there is / there are.","There is a bug in the checkout page."],
+["Erros comuns","More easy ✗","Adjetivos curtos usam -er: easier, faster, cheaper.\nAdjetivos longos usam more: more secure, more reliable.","This tool is easier and more reliable."],
+["Erros comuns","I want that you send ✗","Correto: I want you to send.\nQuerer + pessoa + to + verbo.","I want you to send the report today."],
+["Erros comuns","Prepositions of time","in + mês/ano: in March, in 2027\non + dia: on Monday, on March 5th\nat + hora: at 3 PM, at noon\n⚠️ Não use 'at the Monday'.","The release is on Friday at 6 PM."],
+["Estudo","Mude os idiomas para inglês","Coloque celular, Slack, IDE e Google em inglês. Você vai ver dezenas de termos técnicos todos os dias sem esforço.","Settings → Language → English."],
+["Estudo","Leia documentação oficial","AWS, Azure, Google Cloud, MDN e GitHub Docs têm inglês técnico claro e atual. Leia 1 página por dia e anote 3 palavras.","Read the official AWS documentation."],
+["Estudo","Narre seu trabalho","Enquanto trabalha, descreva o que faz em inglês: 'First I open the logs, then I check the errors, and finally I restart the service.'","First I open the logs, then I check the errors."],
+["Estudo","Elevator pitch de 30 segundos","Prepare uma apresentação de você mesmo e do seu trabalho: nome, o que faz, para quem, resultado. Grave e escute.","I help companies modernize their systems and move to the cloud."],
+["Estudo","Shadowing","Use a aba Listening: ouça uma frase e repita junto, imitando ritmo e entonação. 10 minutos por dia valem mais do que 1 hora por semana.","Listen, repeat, and copy the rhythm."],
+["Estudo","Repetição espaçada","Revise o que errou: 1 dia depois, 3 dias, 7 dias e 21 dias. Os flashcards 'Still learning' fazem isso por você.","Review your 'Still learning' cards every day."]
+];
+
+/* ===================== SPEECH ===================== */
+const TTS=(typeof window!=='undefined')&&('speechSynthesis' in window)&&(typeof SpeechSynthesisUtterance!=='undefined');
+let VOICE=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+if(TTS){try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}}
+function say(t,rate){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VOICE)u.voice=VOICE;u.rate=rate||(S&&S.rate)||.95;setTimeout(()=>speechSynthesis.speak(u),40)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+/* ===================== LISTENING LAB ===================== */
+const ls={mode:'comp',list:[],i:0,score:0};
+let DICT=null;
+function dictPool(){if(DICT)return DICT;DICT=[];
+  LS.forEach(x=>DICT.push({t:x[0],tr:x[6]}));
+  ALLV.forEach(w=>{if(!/\d/.test(w.e))DICT.push({t:w.e,tr:w.pe})});
+  ALLS.forEach(w=>{if(!/[\d;]/.test(w.e))DICT.push({t:w.e,tr:w.pe})});
+  return DICT}
+function ntok(s){return s.toLowerCase().replace(/[’]/g,"'").replace(/[-_\/]/g,' ').replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean)}
+function lcsMark(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+  const ok=Array(m).fill(false);let i=m,j=n;
+  while(i>0&&j>0){if(a[i-1]===b[j-1]){ok[i-1]=true;i--;j--}else if(d[i-1][j]>=d[i][j-1])i--;else j--}
+  return{n:d[m][n],ok:ok}}
+function lsBuild(){
+  if(ls.mode==='comp')return shuf(LS).slice(0,6);
+  if(ls.mode==='dict')return shuf(dictPool()).slice(0,6);
+  return shuf(ALLV.concat(ALLS).filter(x=>x.w.length<22&&x.p)).slice(0,8)}
+function lsHead(){
+  return '<h2>🎧 Listening Lab</h2><p class="sub">Train your ears with real tech-workplace English. Use headphones if you can. Audio is generated by your browser.</p>'+
+  (TTS?'':'<div class="bad" style="margin-bottom:12px">Your browser does not support speech synthesis. Try Chrome, Edge or Safari.</div>')+
+  '<div class="row" style="margin-bottom:10px">'+[['comp','🎯 Comprehension'],['dict','⌨️ Dictation'],['word','🔤 Which word?']].map(m=>'<span class="chip'+(ls.mode===m[0]?' on':'')+'" data-m="'+m[0]+'">'+m[1]+'</span>').join('')+'</div>'+
+  '<div class="row" style="margin-bottom:16px"><span style="color:var(--mut);font-size:.85rem">Speed:</span>'+[['🐢 Slow',.7],['Normal',.95],['🐇 Fast',1.15]].map(r=>'<span class="chip'+(Math.abs((S.rate||.95)-r[1])<.01?' on':'')+'" data-r="'+r[1]+'">'+r[0]+'</span>').join('')+'</div>'}
+function rListen(){ls.list=[];ls.i=0;ls.score=0;lsDraw()}
+function lsBind(){
+  $$('#p-listen .chip[data-m]').forEach(c=>c.onclick=()=>{ls.mode=c.dataset.m;rListen()});
+  $$('#p-listen .chip[data-r]').forEach(c=>c.onclick=()=>{S.rate=parseFloat(c.dataset.r);save();$$('#p-listen .chip[data-r]').forEach(x=>x.classList.toggle('on',x===c))})}
+function lsNextBtn(){
+  $('#lNext').innerHTML='<button class="btn" id="lN">'+(ls.i+1>=ls.list.length?'See results':'Next →')+'</button>';
+  $('#lN').onclick=()=>{ls.i++;lsDraw()}}
+function lsScore(ok,xp){S.ls.t++;if(ok){S.ls.c++;ls.score++;mis('ls');addXp(xp)}else addXp(2);save()}
+function lsDraw(){
+  const P=$('#p-listen');
+  if(!ls.list.length)ls.list=lsBuild();
+  if(ls.i>=ls.list.length){
+    P.innerHTML=lsHead()+'<div class="card center"><h3>🏁 Round finished!</h3><p style="font-size:1.4rem">'+ls.score+' / '+ls.list.length+'</p><p class="sub">'+(ls.score>=ls.list.length-1?'Excellent ears!':ls.score>=ls.list.length/2?'Good! Try the Slow speed to catch every word.':'Keep listening. Replay as many times as you need!')+'</p><button class="btn" id="lAgain">Play another round</button></div>';
+    lsBind();$('#lAgain').onclick=rListen;return}
+  P.innerHTML=lsHead()+'<div class="progress"><i style="width:'+(ls.i/ls.list.length*100)+'%"></i></div><div class="card" id="lBox"></div><div class="mt" id="lNext"></div>';
+  lsBind();
+  const it=ls.list[ls.i];
+  const bar=(txt)=>'<div class="row" style="margin-bottom:14px"><button class="btn" id="lPlay">▶ Play audio</button><button class="btn ghost" id="lRep">🐢 Slow replay</button></div>';
+  if(ls.mode==='comp'){
+    mc($('#lBox'),{head:'<span class="tag">Clip '+(ls.i+1)+' / '+ls.list.length+'</span><div class="mt"></div>'+bar(),q:it[1],right:it[2],wrongs:[it[3],it[4],it[5]],
+      exp:'<b>Transcript:</b> '+it[0]+'<br><span class="pt" style="display:block;margin-top:6px">🇧🇷 '+it[6]+'</span>',
+      done:ok=>{lsScore(ok,12);lsNextBtn()}});
+    $('#lPlay').onclick=()=>say(it[0]);$('#lRep').onclick=()=>say(it[0],.65);setTimeout(()=>say(it[0]),300);
+  }else if(ls.mode==='dict'){
+    $('#lBox').innerHTML='<span class="tag">Sentence '+(ls.i+1)+' / '+ls.list.length+'</span><div class="mt"></div>'+bar()+'<div class="q">Type exactly what you hear:</div><input type="text" id="lIn" style="max-width:100%" placeholder="Type the sentence..." autocomplete="off"><div class="row mt"><button class="btn" id="lCk">Check</button><button class="btn ghost" id="lHint">💡 Hint: first word</button></div><div class="fb" id="lFb"></div>';
+    let done=false;
+    $('#lPlay').onclick=()=>say(it.t);$('#lRep').onclick=()=>say(it.t,.65);
+    $('#lHint').onclick=()=>{$('#lFb').innerHTML='<div class="good">First word: <b>'+it.t.split(' ')[0]+'</b></div>'};
+    const check=()=>{if(done)return;const typed=ntok($('#lIn').value);if(!typed.length){toast('Type what you heard first');return}
+      done=true;const exp=ntok(it.t);const r=lcsMark(exp,typed);const acc=Math.round(r.n/exp.length*100);const ok=acc>=85;
+      $('#lIn').disabled=true;$('#lCk').disabled=true;
+      $('#lFb').innerHTML='<div class="'+(ok?'good':'bad')+'">'+(ok?'✅ Great! ':'❌ Not quite. ')+'Accuracy: <b>'+acc+'%</b><br><div style="margin:8px 0;font-size:1.05rem">'+exp.map((w,i)=>'<span class="'+(r.ok[i]?'tk-ok':'tk-bad')+'">'+w+'</span>').join(' ')+'</div><span class="pt" style="display:block">🇧🇷 '+it.tr+'</span></div>';
+      lsScore(ok,15);lsNextBtn()};
+    $('#lCk').onclick=check;$('#lIn').onkeydown=e=>{if(e.key==='Enter')check()};$('#lIn').focus();setTimeout(()=>say(it.t),300);
+  }else{
+    const pool=ALLV.concat(ALLS).filter(x=>x.w.length<22);const wr=[];const seen={};seen[it.w]=1;let g=0;
+    while(wr.length<3&&g++<300){const o=pool[Math.floor(Math.random()*pool.length)];if(!seen[o.w]){seen[o.w]=1;wr.push(o.w)}}
+    mc($('#lBox'),{head:'<span class="tag">Word '+(ls.i+1)+' / '+ls.list.length+'</span><div class="mt"></div><div class="row" style="margin-bottom:14px"><button class="btn" id="lPlay">▶ Play word</button><button class="btn ghost" id="lRep">🐢 Slow replay</button></div>',q:'Which word did you hear?',right:it.w,wrongs:wr,
+      exp:'<span class="pt">🇧🇷 '+it.p+'</span><br>'+it.m,done:ok=>{lsScore(ok,10);lsNextBtn()}});
+    $('#lPlay').onclick=()=>say(it.w);$('#lRep').onclick=()=>say(it.w,.6);setTimeout(()=>say(it.w),300);
+  }
+}
+
+/* ===================== TIPS & MACETES ===================== */
+let tipCat='All';
+function rTips(){
+  const cats=['All'].concat(TIPS.map(t=>t[0]).filter((v,i,a)=>a.indexOf(v)===i));
+  const icons={'Macetes':'🧠','Falsos cognatos':'🇧🇷','Pronúncia':'🔊','Emails':'📧','Reuniões':'🎤','Erros comuns':'⚠️','Estudo':'📅'};
+  $('#p-tips').innerHTML='<h2>💡 Tips & Macetes</h2><p class="sub">Memory tricks, false friends, pronunciation, email and meeting phrases, and common mistakes made by Portuguese speakers.</p><div class="row" style="margin-bottom:12px"><input type="search" id="tq" placeholder="Search tips..."></div><div class="row" style="margin-bottom:16px">'+cats.map(c=>'<span class="chip'+(c===tipCat?' on':'')+'" data-c="'+c+'">'+(icons[c]||'')+' '+c+'</span>').join('')+'</div><div class="grid" id="tList"></div>';
+  const draw=()=>{const q=norm($('#tq').value);
+    $('#tList').innerHTML=TIPS.filter(t=>(tipCat==='All'||t[0]===tipCat)&&(!q||norm(t[1]+' '+t[2]+' '+t[3]).includes(q))).map(t=>
+      '<div class="tip"><span class="tag">'+(icons[t[0]]||'')+' '+t[0]+'</span><h3>'+t[1]+'</h3><div class="body">'+t[2].replace(/\n/g,'<br>')+'</div>'+(t[3]?'<div class="ex" style="color:var(--mut);border-left:3px solid var(--acc);padding-left:10px">'+t[3]+' '+sayBtn(t[3])+'</div>':'')+'</div>').join('')||'<p class="sub">No results.</p>'};
+  $('#tq').oninput=draw;$$('#p-tips .chip[data-c]').forEach(c=>c.onclick=()=>{tipCat=c.dataset.c;rTips()});draw();
+}
+
+/* ===================== MISSIONS & CHALLENGES ===================== */
+const MIS=[['dq','Answer today\'s daily question',1],['fc','Review 10 flashcards',10],['fg','Get 5 fill-the-gap answers right',5],['cv','Nail 3 conversations',3],['ls','Get 3 listening exercises right',3],['sr','Play 1 Speed Round',1]];
+function misGet(){const d=ds();if(!S.mis||S.mis.d!==d)S.mis={d:d,v:{}};return S.mis}
+function mis(k,n){const m=misGet();m.v[k]=(m.v[k]||0)+(n||1);save();checkMis()}
+function misDone(){const m=misGet();return MIS.filter(x=>(m.v[x[0]]||0)>=x[2]).length}
+function checkMis(){const m=misGet();if(misDone()===MIS.length&&S.misBonus!==m.d){S.misBonus=m.d;S.misDays=(S.misDays||0)+1;save();addXp(50);toast('🎯 All daily missions complete! +50 XP')}}
+const BADGES=[
+['🌱','First Step','Answer a daily question',()=>Object.keys(S.daily).length>=1],
+['🔥','On Fire','Reach a 3-day streak',()=>S.streak>=3],
+['⚔️','Week Warrior','Reach a 7-day streak',()=>S.streak>=7],
+['📚','Word Collector','Master 25 cards',()=>Object.keys(S.known).length>=25],
+['🏅','Word Master','Master 100 cards',()=>Object.keys(S.known).length>=100],
+['✍️','Gap Filler','10 correct fill-the-gap answers',()=>S.fg.c>=10],
+['💬','Smooth Talker','10 correct conversation answers',()=>S.cv.c>=10],
+['🎧','Good Ears','10 correct listening answers',()=>S.ls.c>=10],
+['⚡','Speed Demon','Score 150+ in a Speed Round',()=>S.best.sr>=150],
+['🧩','Memory Pro','Finish Match Game in 45s or less',()=>S.best.match>0&&S.best.match<=45],
+['🎯','Mission Complete','Finish all daily missions once',()=>(S.misDays||0)>=1],
+['💎','XP Hunter','Reach 500 XP',()=>S.xp>=500]
+];
+const sr={t:60,score:0,combo:0,right:0,total:0,iv:null,run:false};
+const tc={i:0,score:0,n:10};
+const mg={pairs:[],L:[],R:[],done:{},sel:null,mistakes:0,t0:0,iv:null};
+let chView='menu';
+function stopSpeed(){if(sr.iv){clearInterval(sr.iv);sr.iv=null}sr.run=false;if(mg.iv){clearInterval(mg.iv);mg.iv=null}}
+function rChal(){stopSpeed();chView='menu';chDraw()}
+function backBtn(){return '<button class="btn ghost" id="chBack" style="margin-bottom:14px">← Back to challenges</button>'}
+function bindBack(){const b=$('#chBack');if(b)b.onclick=rChal}
+function transQ(){
+  const all=ALLV.concat(ALLS).filter(x=>x.p);
+  const w=all[Math.floor(Math.random()*all.length)];
+  const toPT=Math.random()<.5;const key=toPT?'p':'w';
+  const wrongs=[];const seen={};seen[w[key]]=1;let g=0;
+  while(wrongs.length<3&&g++<300){const o=all[Math.floor(Math.random()*all.length)];const t=o[key];if(!seen[t]){seen[t]=1;wrongs.push(t)}}
+  return{q:toPT?'What is the Portuguese for <b>“'+w.w+'”</b>?':'Which English term means <b>“'+w.p+'”</b>?',right:w[key],wrongs:wrongs,exp:'<i>'+w.e+'</i><br><span class="pt">'+w.pe+'</span>'}}
+function chDraw(){
+  const P=$('#p-chal');
+  if(chView==='menu'){
+    const m=misGet();
+    P.innerHTML='<h2>🏆 Challenges</h2><p class="sub">Daily missions, games and badges to keep your English moving every day.</p>'+
+    '<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">🎯 Today\'s missions</h3><span class="tag">'+misDone()+' / '+MIS.length+' done · +50 XP bonus</span></div><div class="mis">'+
+    MIS.map(x=>{const v=Math.min(m.v[x[0]]||0,x[2]);return '<div class="mrow"><div class="lbl">'+(v>=x[2]?'✅':'⬜')+' '+x[1]+'</div><div class="bar"><i style="width:'+(v/x[2]*100)+'%"></i></div><div class="cnt">'+v+' / '+x[2]+'</div></div>'}).join('')+'</div></div>'+
+    '<div class="grid" style="margin-bottom:20px">'+
+    '<div class="game"><h3>⚡ Speed Round</h3><div style="color:var(--mut)">60 seconds. Answer as many questions as you can. Combos give bonus points.</div><div>🏆 Best: <b>'+S.best.sr+'</b> pts</div><button class="btn" id="gSpeed">Start</button></div>'+
+    '<div class="game"><h3>🔄 Translation Challenge</h3><div style="color:var(--mut)">10 questions: English → Português and Português → English.</div><div>Use it to lock in vocabulary.</div><button class="btn" id="gTrans">Start</button></div>'+
+    '<div class="game"><h3>🧩 Match Game</h3><div style="color:var(--mut)">Match 6 English terms with their Portuguese translations as fast as you can.</div><div>⏱️ Best: <b>'+(S.best.match?S.best.match+'s':'—')+'</b></div><button class="btn" id="gMatch">Start</button></div></div>'+
+    '<h3>🎖️ Badges ('+BADGES.filter(b=>b[3]()).length+' / '+BADGES.length+')</h3><div class="badges">'+BADGES.map(b=>'<div class="bdg'+(b[3]()?' on':'')+'"><div class="ic">'+b[0]+'</div><div class="nm">'+b[1]+'</div><div class="ds">'+b[2]+'</div></div>').join('')+'</div>';
+    $('#gSpeed').onclick=speedStart;$('#gTrans').onclick=transStart;$('#gMatch').onclick=matchStart;
+  }
+}
+/* ---- Speed round ---- */
+let SRP=null;
+function srPool(){if(SRP)return SRP;SRP=[];
+  DQ.forEach(x=>SRP.push({q:x[0],right:x[1],wrongs:[x[2],x[3],x[4]],exp:x[5]}));
+  FG.forEach(x=>SRP.push({q:x[0].replace('___','<span class="blank">&nbsp;?&nbsp;</span>'),right:x[1],wrongs:[x[2],x[3],x[4]],exp:x[5]}));
+  return SRP}
+function speedStart(){
+  stopSpeed();chView='speed';sr.t=60;sr.score=0;sr.combo=0;sr.right=0;sr.total=0;sr.run=true;
+  $('#p-chal').innerHTML=backBtn()+'<div class="hudbar"><span>⏱️ <span id="srT">60</span>s</span><span>⭐ <span id="srS">0</span> pts</span><span>🔥 Combo x<span id="srC">0</span></span></div><div class="card" id="srBox"></div>';
+  bindBack();
+  sr.iv=setInterval(()=>{sr.t--;const el=$('#srT');if(el)el.textContent=Math.max(sr.t,0);if(sr.t<=0)speedEnd()},1000);
+  speedNext();
+}
+function speedNext(){
+  if(!sr.run)return;
+  const it=Math.random()<.3?transQ():srPool()[Math.floor(Math.random()*srPool().length)];
+  mc($('#srBox'),{q:it.q,right:it.right,wrongs:it.wrongs,exp:it.exp,done:ok=>{
+    if(!sr.run)return;sr.total++;
+    if(ok){sr.right++;sr.combo++;sr.score+=10+Math.min(sr.combo,5)*2}else sr.combo=0;
+    const a=$('#srS'),b=$('#srC');if(a)a.textContent=sr.score;if(b)b.textContent=sr.combo;
+    setTimeout(()=>{if(sr.run)speedNext()},ok?600:1400)}});
+}
+function speedEnd(){
+  if(!sr.run)return;stopSpeed();
+  const rec=sr.score>S.best.sr;if(rec)S.best.sr=sr.score;save();
+  const xp=Math.min(60,Math.round(sr.score/4));if(xp>0)addXp(xp);mis('sr');
+  $('#p-chal').innerHTML=backBtn()+'<div class="card center"><h3>⏱️ Time\'s up!</h3><p style="font-size:2rem;margin:6px 0">'+sr.score+' pts</p><p class="sub">'+sr.right+' correct out of '+sr.total+(rec?' · 🏆 New personal best!':' · Best: '+S.best.sr)+'</p><button class="btn" id="srAgain">Play again</button></div>';
+  bindBack();$('#srAgain').onclick=speedStart;
+}
+/* ---- Translation challenge ---- */
+function transStart(){stopSpeed();chView='trans';tc.i=0;tc.score=0;transDraw()}
+function transDraw(){
+  const P=$('#p-chal');
+  if(tc.i>=tc.n){P.innerHTML=backBtn()+'<div class="card center"><h3>🔄 Challenge complete!</h3><p style="font-size:2rem;margin:6px 0">'+tc.score+' / '+tc.n+'</p><p class="sub">'+(tc.score>=9?'Bilingual tech pro!':tc.score>=7?'Great vocabulary!':'Review the flashcards and try again.')+'</p><button class="btn" id="tAgain">Play again</button></div>';bindBack();$('#tAgain').onclick=transStart;return}
+  P.innerHTML=backBtn()+'<div class="progress"><i style="width:'+(tc.i/tc.n*100)+'%"></i></div><div class="card" id="tBox"></div><div class="mt" id="tNext"></div>';bindBack();
+  const q=transQ();
+  mc($('#tBox'),{head:'<span class="tag">Question '+(tc.i+1)+' / '+tc.n+'</span>',q:q.q,right:q.right,wrongs:q.wrongs,exp:q.exp,done:ok=>{
+    if(ok){tc.score++;addXp(8)}else addXp(1);
+    $('#tNext').innerHTML='<button class="btn" id="tN">'+(tc.i+1>=tc.n?'See results':'Next →')+'</button>';$('#tN').onclick=()=>{tc.i++;transDraw()}}});
+}
+/* ---- Match game ---- */
+function matchStart(){
+  stopSpeed();chView='match';
+  const all=ALLV.concat(ALLS).filter(x=>x.p);const pick=[];const sp={},sw={};
+  for(const x of shuf(all)){if(sp[x.p]||sw[x.w])continue;sp[x.p]=1;sw[x.w]=1;pick.push(x);if(pick.length===6)break}
+  mg.pairs=pick.map((x,i)=>({id:i,w:x.w,p:x.p}));
+  mg.L=shuf(mg.pairs.map(x=>x.id));mg.R=shuf(mg.pairs.map(x=>x.id));mg.done={};mg.sel=null;mg.mistakes=0;mg.t0=Date.now();
+  matchDraw();
+  mg.iv=setInterval(()=>{const el=$('#mgT');if(el)el.textContent=Math.floor((Date.now()-mg.t0)/1000)+'s'},500);
+}
+function matchDraw(){
+  const P=$('#p-chal');
+  const btn=(side,id)=>{const pr=mg.pairs[id];const d=mg.done[id];const sel=mg.sel&&mg.sel.side===side&&mg.sel.id===id;
+    return '<button class="opt mgb'+(d?' right':'')+(sel?' sel':'')+'" data-side="'+side+'" data-id="'+id+'"'+(d?' disabled':'')+'>'+(side==='L'?pr.w:pr.p)+'</button>'};
+  P.innerHTML=backBtn()+'<div class="hudbar"><span>⏱️ <span id="mgT">'+Math.floor((Date.now()-mg.t0)/1000)+'s</span></span><span>❌ Mistakes: '+mg.mistakes+'</span><span>✅ '+Object.keys(mg.done).length+' / '+mg.pairs.length+'</span></div><p class="sub">Tap an English term, then its Portuguese translation.</p><div class="mg"><div class="opts">'+mg.L.map(id=>btn('L',id)).join('')+'</div><div class="opts">'+mg.R.map(id=>btn('R',id)).join('')+'</div></div>';
+  bindBack();
+  $$('#p-chal .mgb').forEach(b=>b.onclick=()=>{
+    const side=b.dataset.side,id=parseInt(b.dataset.id);
+    if(!mg.sel||mg.sel.side===side){mg.sel={side:side,id:id};matchDraw();return}
+    const ok=mg.sel.id===id;
+    if(ok){mg.done[id]=true;mg.sel=null;
+      if(Object.keys(mg.done).length===mg.pairs.length){matchEnd();return}
+      matchDraw();
+    }else{mg.mistakes++;b.classList.add('wrong');setTimeout(()=>{if(chView==='match'){mg.sel=null;matchDraw()}},450)}
+  });
+}
+function matchEnd(){
+  stopSpeed();
+  const secs=Math.round((Date.now()-mg.t0)/1000);const total=secs+mg.mistakes*3;
+  const rec=!S.best.match||secs<S.best.match;if(rec)S.best.match=secs;save();
+  const xp=Math.max(10,Math.min(50,Math.round(70-total)));addXp(xp);
+  $('#p-chal').innerHTML=backBtn()+'<div class="card center"><h3>🧩 Matched!</h3><p style="font-size:2rem;margin:6px 0">'+secs+'s</p><p class="sub">'+mg.mistakes+' mistakes'+(rec?' · 🏆 New best time!':' · Best: '+S.best.match+'s')+'</p><div class="mt">'+mg.pairs.map(x=>'<div><b>'+x.w+'</b> → <span class="pt">'+x.p+'</span></div>').join('')+'</div><div class="mt"><button class="btn" id="mAgain">Play again</button></div></div>';
+  bindBack();$('#mAgain').onclick=matchStart;
+}
+
+
+/* ===================== INIT ===================== */
+load();buildTabs();hud();
+(function(){let h='home';try{h=location.hash.replace('#','')||'home'}catch(e){}if(!TABS.some(t=>t[0]===h))h='home';go(h)})();
+</script>
+</body>
+</html>
